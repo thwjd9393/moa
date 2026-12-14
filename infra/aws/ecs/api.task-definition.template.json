@@ -1,0 +1,80 @@
+{
+  "family": "moa-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "<EXECUTION_ROLE_ARN>",
+  "taskRoleArn": "<TASK_ROLE_ARN>",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "<ECR_IMAGE_URI:IMMUTABLE_TAG>",
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/moa-api",
+          "awslogs-region": "ap-northeast-2",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "APP_ENV",
+          "value": "staging"
+        },
+        {
+          "name": "PGHOST",
+          "value": "<RDS_HOST>"
+        },
+        {
+          "name": "PGPORT",
+          "value": "5432"
+        },
+        {
+          "name": "PGDATABASE",
+          "value": "<DATABASE>"
+        },
+        {
+          "name": "PGUSER",
+          "value": "<APP_DB_USER>"
+        },
+        {
+          "name": "PGSSLMODE",
+          "value": "verify-full"
+        },
+        {
+          "name": "PGSSLROOTCERT",
+          "value": "<TRUSTED_CA_PATH_IN_IMAGE>"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "PGPASSWORD",
+          "valueFrom": "<DB_PASSWORD_SECRET_ARN>"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "<REDIS_URL_SECRET_ARN>"
+        },
+        {
+          "name": "OPENAI_API_KEY",
+          "valueFrom": "<OPENAI_KEY_SECRET_ARN>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+moa/ [ver2: 화면/업무 코드 없음]
+  .github/ [배소정] 저장소 자동화 예정 위치
+    ISSUE_TEMPLATE/ [배소정] 기능/오류 이슈 양식
+    workflows/ [배소정] 추후 테스트·빌드·배포 자동화 작성 위치
+  backend/ [배소정] 백엔드 전체 구조·런타임 취합
+    app/ [배소정] 서버 조립·공통 경계
+      ai/ [임익현] 공통 AI 실행 규격
+        graphs/ [임익현] 공통 진입·종료와 재사용 노드/실행 흐름 골격 7.06.00. 업무별 그래프를 복제해 모으지 않음.
+        guardrails/ [임익현] 금지·숨은 지시·개인정보·키 노출 입출력 검사 F-011/F-083.
+        prompts/ [임익현] 공통 프롬프트·버전 레지스트리 F-084. 업무 프롬프트는 domain Agent 폴더.
+        providers/ [임익현] LLM 제공자·모델 선택 F-010. SDK/제공자 분기는 providers/llm.py 한 곳에 작성할 계획.
+        retrieval/ [임익현] tenant/참조 허용 목록을 적용한 문서 검색·조각 번호 F-077.
+        runtime/ [임익현] 단일 실행 입구·입출력 스키마·trace·단계/사용량 상한·재개 연계 F-016/F-020.
+        tools/ [임익현] 도구 등록·호출 규격·신뢰된 사용자/고객사 식별자 주입. 7.04.00/F-078.
+      api/ [배소정] Controller 등록만 취합
+      auth/ [배소정] 로그인·사용자·역할 검증의 교체 경계
+      common/ [배소정(기반) · 임익현(AI 공통)] 설정·상수·컨텍스트·공통 이벤트 형식
+      domains/ [배소정] 네 업무 영역의 연결 취합
+        engagement/ [이성우 · 배소정] 콘텐츠·SNS 업무 MVC
+          connections/ [배소정] 채널 연결 설정 Controller·Service·Model 작성 예정 위치
+          consumers/ [이성우] 가상 소비자 참고 Controller·Service·Model 작성 예정 위치
+            agents/ [이성우] consumers 업무별 Agent 예정 위치
+              prompts/ [이성우] consumers 전용 프롬프트 예정 위치
+          creative/ [이성우] 콘텐츠 제작 Controller·Service·Model 작성 예정 위치
+            agents/ [이성우] creative 업무별 Agent 예정 위치
+              prompts/ [이성우] creative 전용 프롬프트 예정 위치
+          salesroom/ [이성우] 고도화 QR별 세일즈룸 Controller·Service·Model 작성 예정 위치
+          sns/ [이성우] 인박스·초안·발행 Controller·Service·Model 작성 예정 위치
+            agents/ [이성우] sns 업무별 Agent 예정 위치
+              prompts/ [이성우] sns 전용 프롬프트 예정 위치
+        governance/ [배소정 · 임익현 · 이성우] 브랜드·검수·고객사 관리 업무 MVC
+          approvals/ [배소정] 승인·반려 Controller·Service·Model 작성 예정 위치
+          audit/ [배소정] 감사 기록 Controller·Service·Model 작성 예정 위치
+          brand/ [이성우] 브랜드 정책 Controller·Service·Model 작성 예정 위치
+          knowledge/ [임익현] 문서·벡터 검색 Controller·Service·Model 작성 예정 위치
+          legal_policies/ [이성우] 공통 법적 규제 정책 F-023
+          review/ [이성우] 검수 Controller·Service·Model 작성 예정 위치
+            agents/ [이성우] 콘텐츠 검수 Agent 작성 예정 위치
+              prompts/ [이성우] 콘텐츠 검수 Agent 전용 프롬프트
+          tenancy/ [배소정] 고객사·멤버·역할 Controller·Service·Model 작성 예정 위치
+        operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 업무 MVC
+          ad_spend_limits/ [배소정] 실광고 지출 한도 F-069
+          announcements/ [임익현] 공지 F-091
+          assistant/ [임익현] 내부 어시스턴트 Controller·Service·Model 작성 예정 위치
+            agents/ [임익현] assistant 업무별 Agent 예정 위치
+              prompts/ [임익현] assistant 전용 프롬프트 예정 위치
+          demo/ [임익현] 상담 데모 상태 Controller·Service·Model 작성 예정 위치
+          feature_flags/ [임익현] 기능 플래그 F-092
+          healing/ [배소정] 복원·재점검 Controller·Service·Model 작성 예정 위치
+            agents/ [배소정] 관제·복구 Agent 작성 예정 위치
+              prompts/ [배소정] 관제·복구 Agent 전용 프롬프트
+          mirror/ [임익현] 브랜드 거울 Controller·Service·Model 작성 예정 위치
+            agents/ [임익현] 브랜드 거울 Agent 작성 예정 위치
+              prompts/ [임익현] 브랜드 거울 Agent 전용 프롬프트
+          monitoring/ [배소정] 관제 현황 Controller·Service·Model 작성 예정 위치
+          notifications/ [배소정] 알림 Controller·Service·Model 작성 예정 위치
+          platform/ [임익현] 운영자 관리 Controller·Service·Model 작성 예정 위치
+          retention/ [임익현] 보관 기한 삭제 F-012
+          shopper/ [이성우] 고도화 미스터리 쇼퍼 Controller·Service·Model 작성 예정 위치
+          simulation/ [임익현] 합성 데이터 재생 Controller·Service·Model 작성 예정 위치
+        planning/ [박서윤 · 이성우] 기획·전략·성과 업무 MVC
+          agent_references/ [박서윤] 역할별 문서·도구 허용 목록 F-040
+          budgets/ [박서윤] 예산 Controller·Service·Model 작성 예정 위치
+          campaigns/ [이성우] 캠페인·여러 수단 Controller·Service·Model 작성 예정 위치
+          exhibition/ [이성우] 고도화 전시장 Controller·Service·Model 작성 예정 위치
+          home/ [박서윤] 홈 브리핑 Controller·Service·Model 작성 예정 위치
+            agents/ [박서윤] home 업무별 Agent 예정 위치
+              prompts/ [박서윤] home 전용 프롬프트 예정 위치
+          influencers/ [박서윤] 인플루언서 후보 Controller·Service·Model 작성 예정 위치
+            agents/ [박서윤] influencers 업무별 Agent 예정 위치
+              prompts/ [박서윤] influencers 전용 프롬프트 예정 위치
+          performance/ [박서윤] 성과·예측 원장·보고서 Controller·Service·Model 작성 예정 위치
+            agents/ [박서윤] performance 업무별 Agent 예정 위치
+              prompts/ [박서윤] performance 전용 프롬프트 예정 위치
+          strategy/ [박서윤] 전략 회의 Controller·Service·Model 작성 예정 위치
+            agents/ [박서윤] 전략 회의 Agent 작성 예정 위치
+              prompts/ [박서윤] 전략 회의 Agent 전용 프롬프트
+      infrastructure/ [배소정] 실행 중 Python 공통 기반 취합
+        checkpoints/ [임익현(Agent) · 배소정(격리)] LangGraph checkpoint 저장·재개
+        database/ [배소정] DB Session·Supabase 접속
+        event_store/ [배소정(감사) · 임익현(AI 실행)] 이벤트 저장 연결
+        execution/ [배소정] 실행 상태·outbox 전달
+        queue/ [배소정] Redis·arq 연결
+        tenancy/ [배소정] 모든 실사용 DB 경로의 고객사 격리
+      integrations/ [배소정] 외부 연결 규약 취합
+        bloom/ [배소정] 외부 BLOOM 연결 계약 예정 위치 — 배정 제안
+        channels/ [배소정] SNS 연결·채널 능력표
+        data_tools/ [임익현(GA4) · 박서윤(예산 도구)] GA4·광고 성과 조회
+        email/ [배소정] 알림 이메일
+        image_generation/ [이성우] 이미지 생성 교체 연결
+        mcp/ [임익현] MCP 서버·도구 연결 F-078
+        search/ [임익현] 공식 검색 API
+        storage/ [배소정] 파일·생성물 저장
+      rules/ [이성우] 네 영역이 사용하는 규칙 엔진
+        catalogs/ [이성우] 공통 결정표·설정 데이터 취합
+        engagement/ [이성우 · 배소정] 콘텐츠·SNS 순수 규칙
+        governance/ [배소정 · 임익현 · 이성우] 브랜드·검수·고객사 관리 순수 규칙
+        operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 순수 규칙
+        planning/ [박서윤 · 이성우] 기획·전략·성과 순수 규칙
+      tasks/ [배소정(worker 실행) · 임익현(AI 계약)] arq 작업 등록·정기 실행 취합
+    migrations/ [배소정] 모델별 DB 변경 이력 취합
+    tests/ [배소정] 테스트 구성 취합
+      engagement/ [이성우 · 배소정] 콘텐츠·SNS 테스트 예정 위치
+      governance/ [배소정 · 임익현 · 이성우] 브랜드·검수·고객사 관리 테스트 예정 위치
+      operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 테스트 예정 위치
+      planning/ [박서윤 · 이성우] 기획·전략·성과 테스트 예정 위치
+      security/ [배소정] RLS·권한·비밀·공통 검사 검증 예정 위치
+  certs/ [배소정] DB CA 파일 예정 위치
+  docs/ [전원 · 담당별 문서] 팀 문서 취합
+    agents/ [전원 · 각 업무 Agent 담당] 대표 Agent별 설계·평가 안내
+    contracts/ [전원 · 공통 담당별 공개] 구현 전에 공유할 인터페이스 규격
+    requirements/ [전원 · 담당별 문서] 요구사항 원본·매핑 관리 예정 위치
+    sources/ [전원] 첨부 문서 원본
+    team/ [전원 · 담당별 문서] 팀원별 읽을 안내
+  frontend/ [배소정] 프론트 모노레포 구조 취합
+    apps/ [배소정] 각 진입점 폴더 취합
+      admin/ [배소정] 고객사 관리자
+        src/ [배소정] 고객사 관리자 진입·라우팅 예정 위치
+          features/ [배소정] 이 앱의 담당 영역 취합
+            engagement/ [이성우 · 배소정] 콘텐츠·SNS View 영역
+              automation_templates/ [이성우] 사전 승인 답변 틀 F-054
+              connections/ [배소정] connections View 작성 예정 위치
+            governance/ [배소정 · 임익현 · 이성우] 브랜드·검수·고객사 관리 View 영역
+              approvals/ [배소정] approvals View 작성 예정 위치
+              audit/ [배소정] audit View 작성 예정 위치
+              automation_permissions/ [배소정] 조치별 승인/제안 전용 모드 F-064/F-093
+              brand/ [이성우] brand View 작성 예정 위치
+              knowledge/ [임익현] knowledge View 작성 예정 위치
+              tenancy/ [배소정] tenancy View 작성 예정 위치
+            operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 View 영역
+              assistant_history/ [임익현] assistant_history View 작성 예정 위치
+              mirror_inputs/ [임익현] 거울 입력 자료 F-056
+              notifications/ [배소정] notifications View 작성 예정 위치
+              prompt_versions/ [임익현] 프롬프트 버전 설정 F-084
+              usage/ [임익현] 요금·사용량 F-090
+            planning/ [박서윤 · 이성우] 기획·전략·성과 View 영역
+              agent_references/ [박서윤] 역할별 참조 설정 F-040
+              budgets/ [박서윤] budgets View 작성 예정 위치
+              campaign_methods/ [이성우] 캠페인 수단 설정 F-030
+      demo-site/ [임익현] 요구사항 REQ-064 교육용 시연 사이트: 폴더만 예약
+        src/ [임익현] 요구사항 REQ-064 교육용 시연 사이트: 폴더만 예약 진입·라우팅 예정 위치
+          features/ [임익현] 이 앱의 담당 영역 취합
+            operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 View 영역
+              demo/ [임익현] demo View 작성 예정 위치
+      operator/ [배소정(공통 셸) · 임익현(메뉴)] MOA 솔루션 관리자
+        src/ [배소정(공통 셸) · 임익현(메뉴)] MOA 솔루션 관리자 진입·라우팅 예정 위치
+          features/ [배소정(공통 셸) · 임익현(메뉴)] 이 앱의 담당 영역 취합
+            governance/ [이성우] 법적 규제 정책·규칙 메뉴
+              legal_policies/ [이성우] 법적 규제 정책 F-023
+              rules/ [이성우] 규칙 관리 F-029
+            operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 View 영역
+              ad_spend_limits/ [배소정] 실광고 지출 한도 F-069
+              announcements/ [임익현] 공지 F-091
+              execution_traces/ [임익현] execution_traces View 작성 예정 위치
+              feature_flags/ [임익현] 기능 켜기/끄기 F-092
+              model_settings/ [임익현] model_settings View 작성 예정 위치
+              platform/ [임익현] platform View 작성 예정 위치
+              service_state/ [임익현] 서비스 상태·폭주 경보 F-018
+              simulation/ [임익현] 합성 데이터/데모 관리 F-015/F-060
+              usage/ [임익현] usage View 작성 예정 위치
+      service/ [배소정] 고객사 사용자: 마케터·마케팅 책임자
+        src/ [배소정] 고객사 사용자: 마케터·마케팅 책임자 진입·라우팅 예정 위치
+          features/ [배소정] 이 앱의 담당 영역 취합
+            engagement/ [이성우 · 배소정] 콘텐츠·SNS View 영역
+              consumers/ [이성우] consumers View 작성 예정 위치
+              creative/ [이성우] creative View 작성 예정 위치
+              sns/ [이성우] sns View 작성 예정 위치
+            governance/ [배소정 · 임익현 · 이성우] 브랜드·검수·고객사 관리 View 영역
+              approvals/ [배소정] approvals View 작성 예정 위치
+              brand/ [이성우] brand View 작성 예정 위치
+              knowledge/ [임익현] knowledge View 작성 예정 위치
+              review/ [이성우] review View 작성 예정 위치
+            operations/ [배소정 · 임익현 · 이성우] 관제·분석·운영 View 영역
+              assistant/ [임익현] assistant View 작성 예정 위치
+              healing/ [배소정] healing View 작성 예정 위치
+              mirror/ [임익현] mirror View 작성 예정 위치
+              monitoring/ [배소정] monitoring View 작성 예정 위치
+              notifications/ [배소정] notifications View 작성 예정 위치
+            planning/ [박서윤 · 이성우] 기획·전략·성과 View 영역
+              campaigns/ [이성우] campaigns View 작성 예정 위치
+              home/ [박서윤] home View 작성 예정 위치
+              influencers/ [박서윤] influencers View 작성 예정 위치
+              performance/ [박서윤] performance View 작성 예정 위치
+              strategy/ [박서윤] strategy View 작성 예정 위치
+    packages/ [배소정] 프론트 공통 패키지
+      common/ [배소정(HTTP·인증) · 임익현(AI·출처)] 공통 API 호출·상수·타입·인증 인터페이스
+        ai/ [임익현] AI 공통 DTO·실행/출처 표시 규격
+        http/ [배소정] 공통 HTTP/오류/인증 연결
+      ui/ [배소정] 공통 UI 작성 예정 위치
+  infra/ [배소정] 실행 환경·초기 SQL·배포 설정
+    aws/ [배소정] 추후 AWS 배포 설정 예정 위치
+      ecs/ [배소정] API·worker·프론트 ECS task 템플릿
+      github_oidc/ [배소정] GitHub OIDC 신뢰 정책 템플릿
+    docker/ [배소정] 배포용 Dockerfile 템플릿
+    local/ [배소정] 로컬 Docker 환경 설정 예정 위치
+    supabase/ [배소정] DB 확장·앱 역할·RLS 초기 준비 예정 위치

@@ -1,0 +1,16 @@
+name: moa-dev
+services:
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, 'yes', --maxmemory-policy, noeviction]
+    ports:
+      - '127.0.0.1:${REDIS_HOST_PORT:-16379}:6379'
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  redisdata:

@@ -1,0 +1,13 @@
+# TEMPLATE ONLY: workspace manifests, build scripts and application source are not present yet.
+# No frontend screen or package dependency has been generated.
+FROM node:24-alpine AS build
+WORKDIR /workspace
+COPY frontend/ ./
+RUN npm ci
+ARG APP_NAME=service
+RUN npm run build --workspace @moa/${APP_NAME}
+RUN cp -r apps/${APP_NAME}/dist /site
+FROM nginx:stable-alpine
+COPY infra/docker/nginx.conf.template /etc/nginx/conf.d/default.conf
+COPY --from=build /site /usr/share/nginx/html
+EXPOSE 80

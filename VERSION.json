@@ -1,0 +1,11 @@
+{
+  "version": "ver2",
+  "date": "2026-12-14",
+  "repository": "https://github.com/thwjd9393/moa.git",
+  "scope": "폴더·담당·문서·협업 양식·환경 설정/템플릿. 화면/업무 실행 코드 없음",
+  "supabase_status": "미생성",
+  "redis_plan": "각 PC Docker",
+  "aws_status": "템플릿만, 리소스 생성 없음",
+  "previous_version": "ver1.1-draft",
+  "note": "사용자 요청으로 현 구조를 ver2로 저장. 팀 미확정 사항·템플릿·미구현 상태는 그대로 유지."
+}

@@ -1,0 +1,1191 @@
+{
+  "version": "ver2",
+  "date": "2026-12-14",
+  "repository": "https://github.com/thwjd9393/moa.git",
+  "repository_checked": "빈 저장소, 아직 commit 없음 확인",
+  "basis": "WBS v1.2 + 메뉴 초안. 기능명세서 v0.10 원본은 미첨부",
+  "scope": "폴더·담당·문서·협업 양식·환경 설정/템플릿. 화면/업무 실행 코드 없음",
+  "supabase_status": "미생성",
+  "redis_plan": "각 PC Docker",
+  "aws_status": "템플릿만, 리소스 생성 없음",
+  "folders": [
+    {
+      "path": ".",
+      "owner": "배소정",
+      "role": "저장소 구조 취합",
+      "notes": "화면·실행 코드 없이 구조와 역할 문서만 제공합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": ".github",
+      "owner": "배소정",
+      "role": "저장소 자동화 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "owner": "배소정",
+      "role": "기능/오류 이슈 양식",
+      "notes": ""
+    },
+    {
+      "path": ".github/workflows",
+      "owner": "배소정",
+      "role": "추후 테스트·빌드·배포 자동화 작성 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend",
+      "owner": "배소정",
+      "role": "백엔드 전체 구조·런타임 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app",
+      "owner": "배소정",
+      "role": "서버 조립·공통 경계",
+      "notes": "main.py와 router 등록 파일은 이후 작성합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/ai",
+      "owner": "임익현",
+      "role": "공통 AI 실행 규격",
+      "notes": "기존 ver1의 공통 agents 책임을 이 경계로 정리합니다. 동일 기능을 app/agents나 integrations에 중복 구현하지 않습니다."
+    },
+    {
+      "path": "backend/app/ai/graphs",
+      "owner": "임익현",
+      "role": "공통 진입·종료와 재사용 노드/실행 흐름 골격 7.06.00. 업무별 그래프를 복제해 모으지 않음.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/ai/guardrails",
+      "owner": "임익현",
+      "role": "금지·숨은 지시·개인정보·키 노출 입출력 검사 F-011/F-083.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/ai/prompts",
+      "owner": "임익현",
+      "role": "공통 프롬프트·버전 레지스트리 F-084. 업무 프롬프트는 domain Agent 폴더.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/ai/providers",
+      "owner": "임익현",
+      "role": "LLM 제공자·모델 선택 F-010. SDK/제공자 분기는 providers/llm.py 한 곳에 작성할 계획.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/ai/retrieval",
+      "owner": "임익현",
+      "role": "tenant/참조 허용 목록을 적용한 문서 검색·조각 번호 F-077.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/ai/runtime",
+      "owner": "임익현",
+      "role": "단일 실행 입구·입출력 스키마·trace·단계/사용량 상한·재개 연계 F-016/F-020.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/ai/tools",
+      "owner": "임익현",
+      "role": "도구 등록·호출 규격·신뢰된 사용자/고객사 식별자 주입. 7.04.00/F-078.",
+      "notes": "현재 README와 인터페이스 설계 위치만 있습니다. domain은 공통 runtime을 통해 실행해야 합니다."
+    },
+    {
+      "path": "backend/app/api",
+      "owner": "배소정",
+      "role": "Controller 등록만 취합",
+      "notes": "업무 로직을 넣거나 동일 API를 중복 정의하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/auth",
+      "owner": "배소정",
+      "role": "로그인·사용자·역할 검증의 교체 경계",
+      "notes": "개발 로그인→Cognito는 이후 구현. 현재 인증 코드는 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/common",
+      "owner": "배소정(기반) · 임익현(AI 공통)",
+      "role": "설정·상수·컨텍스트·공통 이벤트 형식",
+      "notes": "업무 로직을 모으는 곳이 아닙니다. 인증 컨텍스트·알림 이벤트는 소정, AI 실행 이벤트·폭주 방어 기준은 익현. 금지·금액·권한 판단은 성우가 취합하는 rules 엔진을 사용합니다."
+    },
+    {
+      "path": "backend/app/domains",
+      "owner": "배소정",
+      "role": "네 업무 영역의 연결 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement",
+      "owner": "이성우 · 배소정",
+      "role": "콘텐츠·SNS 업무 MVC",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/connections",
+      "owner": "배소정",
+      "role": "채널 연결 설정 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/consumers",
+      "owner": "이성우",
+      "role": "가상 소비자 참고 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/consumers/agents",
+      "owner": "이성우",
+      "role": "consumers 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/consumers/agents/prompts",
+      "owner": "이성우",
+      "role": "consumers 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/engagement/creative",
+      "owner": "이성우",
+      "role": "콘텐츠 제작 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/creative/agents",
+      "owner": "이성우",
+      "role": "creative 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/creative/agents/prompts",
+      "owner": "이성우",
+      "role": "creative 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/engagement/salesroom",
+      "owner": "이성우",
+      "role": "고도화 QR별 세일즈룸 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/sns",
+      "owner": "이성우",
+      "role": "인박스·초안·발행 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/sns/agents",
+      "owner": "이성우",
+      "role": "sns 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/engagement/sns/agents/prompts",
+      "owner": "이성우",
+      "role": "sns 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/governance",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "브랜드·검수·고객사 관리 업무 MVC",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/approvals",
+      "owner": "배소정",
+      "role": "승인·반려 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/audit",
+      "owner": "배소정",
+      "role": "감사 기록 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/brand",
+      "owner": "이성우",
+      "role": "브랜드 정책 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/knowledge",
+      "owner": "임익현",
+      "role": "문서·벡터 검색 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/legal_policies",
+      "owner": "이성우",
+      "role": "공통 법적 규제 정책 F-023",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/governance/review",
+      "owner": "이성우",
+      "role": "검수 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/review/agents",
+      "owner": "이성우",
+      "role": "콘텐츠 검수 Agent 작성 예정 위치",
+      "notes": "F-043/F-047. 입력: 소재 버전·정책 버전·채널/계정·근거. 출력: 근거별 지적·수정안·재검수 결과. 흐름: 코드 규칙 검사 → 문서 근거 검색 → 문맥 검토 → 수정 제안 → 재검수 → 승인 요청. SDK 직접 호출 없이 app/ai/runtime의 공통 경계를 사용합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/review/agents/prompts",
+      "owner": "이성우",
+      "role": "콘텐츠 검수 Agent 전용 프롬프트",
+      "notes": "본문은 이곳에서 관리하고 실제 실행에 사용한 버전은 공통 ai/prompts·runtime에 연결합니다."
+    },
+    {
+      "path": "backend/app/domains/governance/tenancy",
+      "owner": "배소정",
+      "role": "고객사·멤버·역할 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 업무 MVC",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/ad_spend_limits",
+      "owner": "배소정",
+      "role": "실광고 지출 한도 F-069",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/operations/announcements",
+      "owner": "임익현",
+      "role": "공지 F-091",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/operations/assistant",
+      "owner": "임익현",
+      "role": "내부 어시스턴트 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/assistant/agents",
+      "owner": "임익현",
+      "role": "assistant 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/operations/assistant/agents/prompts",
+      "owner": "임익현",
+      "role": "assistant 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/operations/demo",
+      "owner": "임익현",
+      "role": "상담 데모 상태 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/feature_flags",
+      "owner": "임익현",
+      "role": "기능 플래그 F-092",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/operations/healing",
+      "owner": "배소정",
+      "role": "복원·재점검 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/healing/agents",
+      "owner": "배소정",
+      "role": "관제·복구 Agent 작성 예정 위치",
+      "notes": "F-062/F-066/F-068. 입력: 감시 신호·현재 설정·허용 조치. 출력: 원인 가설·조치 설명·재점검 결과 요약. 흐름: 신호 확인 → 원인 해석 → 규칙 판정 요청 → 승인/실행 경계 → 재점검 → 결과 설명. SDK 직접 호출 없이 app/ai/runtime의 공통 경계를 사용합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/healing/agents/prompts",
+      "owner": "배소정",
+      "role": "관제·복구 Agent 전용 프롬프트",
+      "notes": "본문은 이곳에서 관리하고 실제 실행에 사용한 버전은 공통 ai/prompts·runtime에 연결합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/mirror",
+      "owner": "임익현",
+      "role": "브랜드 거울 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/mirror/agents",
+      "owner": "임익현",
+      "role": "브랜드 거울 Agent 작성 예정 위치",
+      "notes": "F-057/F-059. 입력: 선택한 수집/업로드 자료·정책·근거 위치. 출력: 근거가 붙은 리포트 항목·해설. 흐름: 중복/개인정보 정리 → 분류·근거 추출 → 코드 집계 → 정책 비교 → 리포트. SDK 직접 호출 없이 app/ai/runtime의 공통 경계를 사용합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/mirror/agents/prompts",
+      "owner": "임익현",
+      "role": "브랜드 거울 Agent 전용 프롬프트",
+      "notes": "본문은 이곳에서 관리하고 실제 실행에 사용한 버전은 공통 ai/prompts·runtime에 연결합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/monitoring",
+      "owner": "배소정",
+      "role": "관제 현황 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/notifications",
+      "owner": "배소정",
+      "role": "알림 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/platform",
+      "owner": "임익현",
+      "role": "운영자 관리 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/retention",
+      "owner": "임익현",
+      "role": "보관 기한 삭제 F-012",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/operations/shopper",
+      "owner": "이성우",
+      "role": "고도화 미스터리 쇼퍼 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/operations/simulation",
+      "owner": "임익현",
+      "role": "합성 데이터 재생 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning",
+      "owner": "박서윤 · 이성우",
+      "role": "기획·전략·성과 업무 MVC",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/agent_references",
+      "owner": "박서윤",
+      "role": "역할별 문서·도구 허용 목록 F-040",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/planning/budgets",
+      "owner": "박서윤",
+      "role": "예산 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/campaigns",
+      "owner": "이성우",
+      "role": "캠페인·여러 수단 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/exhibition",
+      "owner": "이성우",
+      "role": "고도화 전시장 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/home",
+      "owner": "박서윤",
+      "role": "홈 브리핑 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/home/agents",
+      "owner": "박서윤",
+      "role": "home 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/planning/home/agents/prompts",
+      "owner": "박서윤",
+      "role": "home 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/planning/influencers",
+      "owner": "박서윤",
+      "role": "인플루언서 후보 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/influencers/agents",
+      "owner": "박서윤",
+      "role": "influencers 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/planning/influencers/agents/prompts",
+      "owner": "박서윤",
+      "role": "influencers 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/planning/performance",
+      "owner": "박서윤",
+      "role": "성과·예측 원장·보고서 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/performance/agents",
+      "owner": "박서윤",
+      "role": "performance 업무별 Agent 예정 위치",
+      "notes": "대표 Agent를 먼저 개발한 뒤 WBS 순서로 추가합니다. 공통 AI 기반 담당자에게 전체 업무 Agent 구현을 넘기지 않습니다."
+    },
+    {
+      "path": "backend/app/domains/planning/performance/agents/prompts",
+      "owner": "박서윤",
+      "role": "performance 전용 프롬프트 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/domains/planning/strategy",
+      "owner": "박서윤",
+      "role": "전략 회의 Controller·Service·Model 작성 예정 위치",
+      "notes": "예정 파일: controllers.py(HTTP), schemas.py(DTO), services.py(업무 흐름), models.py(DB). 필요 시 repositories.py. AI 그래프는 중앙 app/ai 공통 경계와 해당 domain/기능/agents, 규칙은 중앙 app/rules에 작성합니다. 실제 .py 코드는 이번 ZIP에 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/strategy/agents",
+      "owner": "박서윤",
+      "role": "전략 회의 Agent 작성 예정 위치",
+      "notes": "F-032~037. 입력: 캠페인·안건·역할별 허용 자료·예산 조회. 출력: 역할별 발언·후보·권고안·전달용 브리프. 흐름: 자료 확인 → 역할별 검토 → 반론 → 코드 계산/규칙 → 의장 권고 → 사람 승인. SDK 직접 호출 없이 app/ai/runtime의 공통 경계를 사용합니다."
+    },
+    {
+      "path": "backend/app/domains/planning/strategy/agents/prompts",
+      "owner": "박서윤",
+      "role": "전략 회의 Agent 전용 프롬프트",
+      "notes": "본문은 이곳에서 관리하고 실제 실행에 사용한 버전은 공통 ai/prompts·runtime에 연결합니다."
+    },
+    {
+      "path": "backend/app/infrastructure",
+      "owner": "배소정",
+      "role": "실행 중 Python 공통 기반 취합",
+      "notes": "DB·테넌트 격리는 해당 기능 담당자, 큐·체크포인트·실행 기반은 해당 기능 담당자. 루트 infra(환경 설정)와 구분합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/infrastructure/checkpoints",
+      "owner": "임익현(Agent) · 배소정(격리)",
+      "role": "LangGraph checkpoint 저장·재개",
+      "notes": "익현의 AI runtime이 사용하고, 실제 DB 계정·tenant RLS·트랜잭션 격리는 소정과 공동 검증합니다."
+    },
+    {
+      "path": "backend/app/infrastructure/database",
+      "owner": "배소정",
+      "role": "DB Session·Supabase 접속",
+      "notes": "실제 코드는 없습니다. tenancy/RLS는 해당 기능 담당자가 앱 전용 계정·트랜잭션별 컨텍스트와 함께 검증해야 합니다. checkpoint/outbox도 해당 기능 담당자와 격리/원자성을 검토합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/infrastructure/event_store",
+      "owner": "배소정(감사) · 임익현(AI 실행)",
+      "role": "이벤트 저장 연결",
+      "notes": "감사·승인 원장과 AI trace는 데이터·권한·보관 정책을 구분합니다. 공통 이벤트 형식은 common에서 공유합니다."
+    },
+    {
+      "path": "backend/app/infrastructure/execution",
+      "owner": "배소정",
+      "role": "실행 상태·outbox 전달",
+      "notes": "실제 코드는 없습니다. tenancy/RLS는 해당 기능 담당자가 앱 전용 계정·트랜잭션별 컨텍스트와 함께 검증해야 합니다. checkpoint/outbox도 해당 기능 담당자와 격리/원자성을 검토합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/infrastructure/queue",
+      "owner": "배소정",
+      "role": "Redis·arq 연결",
+      "notes": "실제 코드는 없습니다. tenancy/RLS는 해당 기능 담당자가 앱 전용 계정·트랜잭션별 컨텍스트와 함께 검증해야 합니다. checkpoint/outbox도 해당 기능 담당자와 격리/원자성을 검토합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/infrastructure/tenancy",
+      "owner": "배소정",
+      "role": "모든 실사용 DB 경로의 고객사 격리",
+      "notes": "실제 코드는 없습니다. tenancy/RLS는 해당 기능 담당자가 앱 전용 계정·트랜잭션별 컨텍스트와 함께 검증해야 합니다. checkpoint/outbox도 해당 기능 담당자와 격리/원자성을 검토합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations",
+      "owner": "배소정",
+      "role": "외부 연결 규약 취합",
+      "notes": "LLM 제공자는 여기 중복 배치하지 않고 app/ai 공통 경계와 해당 domain/기능/agents/llm.py 한 곳에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations/bloom",
+      "owner": "배소정",
+      "role": "외부 BLOOM 연결 계약 예정 위치 — 배정 제안",
+      "notes": "폴더·문서/설정만 준비합니다. BLOOM 배정은 WBS에 명시가 없어 제안이며 소스/DB를 복제하지 않습니다."
+    },
+    {
+      "path": "backend/app/integrations/channels",
+      "owner": "배소정",
+      "role": "SNS 연결·채널 능력표",
+      "notes": "실제 연결 코드는 없습니다. 채널 능력표는 channels/capabilities.py에 작성할 계획입니다. 능력과 실행 권한/승인은 별개입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations/data_tools",
+      "owner": "임익현(GA4) · 박서윤(예산 도구)",
+      "role": "GA4·광고 성과 조회",
+      "notes": "실제 연결 코드는 없습니다. 채널 능력표는 channels/capabilities.py에 작성할 계획입니다. 능력과 실행 권한/승인은 별개입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations/email",
+      "owner": "배소정",
+      "role": "알림 이메일",
+      "notes": "실제 연결 코드는 없습니다. 채널 능력표는 channels/capabilities.py에 작성할 계획입니다. 능력과 실행 권한/승인은 별개입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations/image_generation",
+      "owner": "이성우",
+      "role": "이미지 생성 교체 연결",
+      "notes": "실제 연결 코드는 없습니다. 채널 능력표는 channels/capabilities.py에 작성할 계획입니다. 능력과 실행 권한/승인은 별개입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations/mcp",
+      "owner": "임익현",
+      "role": "MCP 서버·도구 연결 F-078",
+      "notes": ""
+    },
+    {
+      "path": "backend/app/integrations/search",
+      "owner": "임익현",
+      "role": "공식 검색 API",
+      "notes": "실제 연결 코드는 없습니다. 채널 능력표는 channels/capabilities.py에 작성할 계획입니다. 능력과 실행 권한/승인은 별개입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/integrations/storage",
+      "owner": "배소정",
+      "role": "파일·생성물 저장",
+      "notes": "실제 연결 코드는 없습니다. 채널 능력표는 channels/capabilities.py에 작성할 계획입니다. 능력과 실행 권한/승인은 별개입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/rules",
+      "owner": "이성우",
+      "role": "네 영역이 사용하는 규칙 엔진",
+      "notes": "엔진·등록 계약은 성우. 각 담당자가 자기 업무의 결정표를 작성합니다. 모든 domain은 같은 evaluate_rule 규격을 사용하며 실제 엔진은 아직 없습니다."
+    },
+    {
+      "path": "backend/app/rules/catalogs",
+      "owner": "이성우",
+      "role": "공통 결정표·설정 데이터 취합",
+      "notes": "각 담당자가 작성하고 해당 기능 담당자가 검토. 값·버전·경계값 테스트를 함께 관리합니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/rules/engagement",
+      "owner": "이성우 · 배소정",
+      "role": "콘텐츠·SNS 순수 규칙",
+      "notes": "등록된 공통 엔진을 통해 호출. HTTP/ORM/AI/domain 내부를 역으로 import하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/rules/governance",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "브랜드·검수·고객사 관리 순수 규칙",
+      "notes": "등록된 공통 엔진을 통해 호출. HTTP/ORM/AI/domain 내부를 역으로 import하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/rules/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 순수 규칙",
+      "notes": "등록된 공통 엔진을 통해 호출. HTTP/ORM/AI/domain 내부를 역으로 import하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/rules/planning",
+      "owner": "박서윤 · 이성우",
+      "role": "기획·전략·성과 순수 규칙",
+      "notes": "등록된 공통 엔진을 통해 호출. HTTP/ORM/AI/domain 내부를 역으로 import하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/app/tasks",
+      "owner": "배소정(worker 실행) · 임익현(AI 계약)",
+      "role": "arq 작업 등록·정기 실행 취합",
+      "notes": "스케줄·outbox 전달은 소정, 실행할 AI 작업의 계약/trace는 익현. 업무별 작업 함수는 해당 기능 담당자가 작성해 등록합니다."
+    },
+    {
+      "path": "backend/migrations",
+      "owner": "배소정",
+      "role": "모델별 DB 변경 이력 취합",
+      "notes": "각 담당자가 새 revision 작성, 해당 기능 담당자 검토. Supabase 기본 스키마를 수정하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/tests",
+      "owner": "배소정",
+      "role": "테스트 구성 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/tests/engagement",
+      "owner": "이성우 · 배소정",
+      "role": "콘텐츠·SNS 테스트 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/tests/governance",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "브랜드·검수·고객사 관리 테스트 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/tests/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 테스트 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/tests/planning",
+      "owner": "박서윤 · 이성우",
+      "role": "기획·전략·성과 테스트 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "backend/tests/security",
+      "owner": "배소정",
+      "role": "RLS·권한·비밀·공통 검사 검증 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "certs",
+      "owner": "배소정",
+      "role": "DB CA 파일 예정 위치",
+      "notes": ""
+    },
+    {
+      "path": "docs",
+      "owner": "전원 · 담당별 문서",
+      "role": "팀 문서 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "docs/agents",
+      "owner": "전원 · 각 업무 Agent 담당",
+      "role": "대표 Agent별 설계·평가 안내",
+      "notes": ""
+    },
+    {
+      "path": "docs/contracts",
+      "owner": "전원 · 공통 담당별 공개",
+      "role": "구현 전에 공유할 인터페이스 규격",
+      "notes": ""
+    },
+    {
+      "path": "docs/requirements",
+      "owner": "전원 · 담당별 문서",
+      "role": "요구사항 원본·매핑 관리 예정 위치",
+      "notes": "기준: 요구사항정의서_20261214.pdf. 이번 ZIP에 원본 PDF나 구현 완료 판정은 포함하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "docs/sources",
+      "owner": "전원",
+      "role": "첨부 문서 원본",
+      "notes": ""
+    },
+    {
+      "path": "docs/team",
+      "owner": "전원 · 담당별 문서",
+      "role": "팀원별 읽을 안내",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend",
+      "owner": "배소정",
+      "role": "프론트 모노레포 구조 취합",
+      "notes": "고객사 사용자·고객사 관리자·MOA 운영자를 별도 진입점으로 계획합니다. 저장소는 하나입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps",
+      "owner": "배소정",
+      "role": "각 진입점 폴더 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin",
+      "owner": "배소정",
+      "role": "고객사 관리자",
+      "notes": "별도 실행·빌드 진입점을 둘 위치입니다. 화면·빌드 파일은 아직 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src",
+      "owner": "배소정",
+      "role": "고객사 관리자 진입·라우팅 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features",
+      "owner": "배소정",
+      "role": "이 앱의 담당 영역 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/engagement",
+      "owner": "이성우 · 배소정",
+      "role": "콘텐츠·SNS View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/engagement/automation_templates",
+      "owner": "이성우",
+      "role": "사전 승인 답변 틀 F-054",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/admin/src/features/engagement/connections",
+      "owner": "배소정",
+      "role": "connections View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "브랜드·검수·고객사 관리 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance/approvals",
+      "owner": "배소정",
+      "role": "approvals View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance/audit",
+      "owner": "배소정",
+      "role": "audit View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance/automation_permissions",
+      "owner": "배소정",
+      "role": "조치별 승인/제안 전용 모드 F-064/F-093",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance/brand",
+      "owner": "이성우",
+      "role": "brand View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance/knowledge",
+      "owner": "임익현",
+      "role": "knowledge View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/governance/tenancy",
+      "owner": "배소정",
+      "role": "tenancy View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/operations/assistant_history",
+      "owner": "임익현",
+      "role": "assistant_history View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/operations/mirror_inputs",
+      "owner": "임익현",
+      "role": "거울 입력 자료 F-056",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/admin/src/features/operations/notifications",
+      "owner": "배소정",
+      "role": "notifications View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/operations/prompt_versions",
+      "owner": "임익현",
+      "role": "프롬프트 버전 설정 F-084",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/admin/src/features/operations/usage",
+      "owner": "임익현",
+      "role": "요금·사용량 F-090",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/admin/src/features/planning",
+      "owner": "박서윤 · 이성우",
+      "role": "기획·전략·성과 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/planning/agent_references",
+      "owner": "박서윤",
+      "role": "역할별 참조 설정 F-040",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/admin/src/features/planning/budgets",
+      "owner": "박서윤",
+      "role": "budgets View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/admin/src/features/planning/campaign_methods",
+      "owner": "이성우",
+      "role": "캠페인 수단 설정 F-030",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/demo-site",
+      "owner": "임익현",
+      "role": "요구사항 REQ-064 교육용 시연 사이트: 폴더만 예약",
+      "notes": "별도 실행·빌드 진입점을 둘 위치입니다. 화면·빌드 파일은 아직 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/demo-site/src",
+      "owner": "임익현",
+      "role": "요구사항 REQ-064 교육용 시연 사이트: 폴더만 예약 진입·라우팅 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/demo-site/src/features",
+      "owner": "임익현",
+      "role": "이 앱의 담당 영역 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/demo-site/src/features/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/demo-site/src/features/operations/demo",
+      "owner": "임익현",
+      "role": "demo View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator",
+      "owner": "배소정(공통 셸) · 임익현(메뉴)",
+      "role": "MOA 솔루션 관리자",
+      "notes": "별도 실행·빌드 진입점을 둘 위치입니다. 화면·빌드 파일은 아직 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src",
+      "owner": "배소정(공통 셸) · 임익현(메뉴)",
+      "role": "MOA 솔루션 관리자 진입·라우팅 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src/features",
+      "owner": "배소정(공통 셸) · 임익현(메뉴)",
+      "role": "이 앱의 담당 영역 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src/features/governance",
+      "owner": "이성우",
+      "role": "법적 규제 정책·규칙 메뉴",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/governance/legal_policies",
+      "owner": "이성우",
+      "role": "법적 규제 정책 F-023",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/governance/rules",
+      "owner": "이성우",
+      "role": "규칙 관리 F-029",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/ad_spend_limits",
+      "owner": "배소정",
+      "role": "실광고 지출 한도 F-069",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/announcements",
+      "owner": "임익현",
+      "role": "공지 F-091",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/execution_traces",
+      "owner": "임익현",
+      "role": "execution_traces View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/feature_flags",
+      "owner": "임익현",
+      "role": "기능 켜기/끄기 F-092",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/model_settings",
+      "owner": "임익현",
+      "role": "model_settings View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/platform",
+      "owner": "임익현",
+      "role": "platform View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/service_state",
+      "owner": "임익현",
+      "role": "서비스 상태·폭주 경보 F-018",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/simulation",
+      "owner": "임익현",
+      "role": "합성 데이터/데모 관리 F-015/F-060",
+      "notes": ""
+    },
+    {
+      "path": "frontend/apps/operator/src/features/operations/usage",
+      "owner": "임익현",
+      "role": "usage View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service",
+      "owner": "배소정",
+      "role": "고객사 사용자: 마케터·마케팅 책임자",
+      "notes": "별도 실행·빌드 진입점을 둘 위치입니다. 화면·빌드 파일은 아직 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src",
+      "owner": "배소정",
+      "role": "고객사 사용자: 마케터·마케팅 책임자 진입·라우팅 예정 위치",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features",
+      "owner": "배소정",
+      "role": "이 앱의 담당 영역 취합",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/engagement",
+      "owner": "이성우 · 배소정",
+      "role": "콘텐츠·SNS View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/engagement/consumers",
+      "owner": "이성우",
+      "role": "consumers View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/engagement/creative",
+      "owner": "이성우",
+      "role": "creative View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/engagement/sns",
+      "owner": "이성우",
+      "role": "sns View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/governance",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "브랜드·검수·고객사 관리 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/governance/approvals",
+      "owner": "배소정",
+      "role": "approvals View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/governance/brand",
+      "owner": "이성우",
+      "role": "brand View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/governance/knowledge",
+      "owner": "임익현",
+      "role": "knowledge View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/governance/review",
+      "owner": "이성우",
+      "role": "review View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/operations",
+      "owner": "배소정 · 임익현 · 이성우",
+      "role": "관제·분석·운영 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/operations/assistant",
+      "owner": "임익현",
+      "role": "assistant View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/operations/healing",
+      "owner": "배소정",
+      "role": "healing View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/operations/mirror",
+      "owner": "임익현",
+      "role": "mirror View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/operations/monitoring",
+      "owner": "배소정",
+      "role": "monitoring View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/operations/notifications",
+      "owner": "배소정",
+      "role": "notifications View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/planning",
+      "owner": "박서윤 · 이성우",
+      "role": "기획·전략·성과 View 영역",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/planning/campaigns",
+      "owner": "이성우",
+      "role": "campaigns View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/planning/home",
+      "owner": "박서윤",
+      "role": "home View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/planning/influencers",
+      "owner": "박서윤",
+      "role": "influencers View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/planning/performance",
+      "owner": "박서윤",
+      "role": "performance View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/apps/service/src/features/planning/strategy",
+      "owner": "박서윤",
+      "role": "strategy View 작성 예정 위치",
+      "notes": "입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/packages",
+      "owner": "배소정",
+      "role": "프론트 공통 패키지",
+      "notes": " 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/packages/common",
+      "owner": "배소정(HTTP·인증) · 임익현(AI·출처)",
+      "role": "공통 API 호출·상수·타입·인증 인터페이스",
+      "notes": "실제 비밀번호·키·현재 고객사 전역 상태는 넣지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "frontend/packages/common/ai",
+      "owner": "임익현",
+      "role": "AI 공통 DTO·실행/출처 표시 규격",
+      "notes": ""
+    },
+    {
+      "path": "frontend/packages/common/http",
+      "owner": "배소정",
+      "role": "공통 HTTP/오류/인증 연결",
+      "notes": ""
+    },
+    {
+      "path": "frontend/packages/ui",
+      "owner": "배소정",
+      "role": "공통 UI 작성 예정 위치",
+      "notes": "현재 UI 컴포넌트나 화면 코드는 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "infra",
+      "owner": "배소정",
+      "role": "실행 환경·초기 SQL·배포 설정",
+      "notes": "앱의 업무 코드는 이곳에 넣지 않습니다. 현재 설정 실행 파일도 없습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "infra/aws",
+      "owner": "배소정",
+      "role": "추후 AWS 배포 설정 예정 위치",
+      "notes": "AWS 리소스를 생성하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "infra/aws/ecs",
+      "owner": "배소정",
+      "role": "API·worker·프론트 ECS task 템플릿",
+      "notes": ""
+    },
+    {
+      "path": "infra/aws/github_oidc",
+      "owner": "배소정",
+      "role": "GitHub OIDC 신뢰 정책 템플릿",
+      "notes": ""
+    },
+    {
+      "path": "infra/docker",
+      "owner": "배소정",
+      "role": "배포용 Dockerfile 템플릿",
+      "notes": ""
+    },
+    {
+      "path": "infra/local",
+      "owner": "배소정",
+      "role": "로컬 Docker 환경 설정 예정 위치",
+      "notes": "compose.yaml은 이후 저장소 루트에서 취합할 예정입니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    },
+    {
+      "path": "infra/supabase",
+      "owner": "배소정",
+      "role": "DB 확장·앱 역할·RLS 초기 준비 예정 위치",
+      "notes": "업무 테이블 변경은 migrations에서 관리하고 초기 SQL과 중복하지 않습니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다."
+    }
+  ],
+  "previous_version": "ver1.1-draft",
+  "saved_date": "2026-12-14"
+}

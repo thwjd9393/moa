@@ -1,0 +1,33 @@
+name: Initial structure checks
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check required paths and JSON syntax
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          required = ['README.md', '.gitignore', '.env.example', 'compose.yaml',
+              'backend/app/domains', 'backend/app/ai', 'backend/app/rules',
+              'backend/app/infrastructure', 'backend/tests', 'backend/migrations',
+              'frontend/apps/service', 'frontend/apps/admin', 'frontend/apps/operator']
+          for name in required:
+              assert Path(name).exists(), name
+          for path in Path('.').rglob('*.json'):
+              if '.git' not in path.parts:
+                  json.loads(path.read_text(encoding='utf-8'))
+          print('Structure and JSON syntax checked; application tests/builds are not configured yet.')
+          PY
+      - name: Validate Redis Compose syntax only
+        run: docker compose --env-file .env.example config --quiet
