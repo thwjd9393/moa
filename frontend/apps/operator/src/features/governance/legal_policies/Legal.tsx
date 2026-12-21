@@ -1,5 +1,5 @@
 import {} from "../../../store";
-import { Screen, Template } from "../../../Template";
+import { Screen } from "../../../Screen";
 import { policyBody } from "../rules/Policies";
 
 export function LegalPage() {

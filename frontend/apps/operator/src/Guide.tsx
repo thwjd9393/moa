@@ -34,22 +34,43 @@ const G: Record<string, [string, string[]]> = {
     ],
   ],
 };
-const hidden = (p: any) => (db.opsGuide || {})[p];
-const box = (p: any) => {
-  const [t, st] = (G as Record<string, any>)[p];
-  return `<div class="ops-guide">${icon("life-buoy", 18)}<div><b>${t}</b><ol>${st.map((x: any) => `<li>${x}</li>`).join("")}</ol></div>${btn("opsGuide", hidden(p) ? "안내 보기" : "안내 접기", p, "secondary ops-sm", hidden(p) ? "chevron-down" : "x")}</div>`;
+const hidden = (p: string) => (db.opsGuide || {})[p];
+const box = (p: string) => {
+  const [t, st] = (G as Record<string, [string, string[]]>)[p];
+  return (
+    <div className="ops-guide">
+      {icon("life-buoy", 18)}
+      <div>
+        <b>{t}</b>
+        <ol>
+          {st.map((x, index) => (
+            <li key={index}>{x}</li>
+          ))}
+        </ol>
+      </div>
+      {btn(
+        "opsGuide",
+        hidden(p) ? "안내 보기" : "안내 접기",
+        p,
+        "secondary ops-sm",
+        hidden(p) ? "chevron-down" : "x",
+      )}
+    </div>
+  );
 };
 export function guideFor(p: string) {
   if (!G[p]) return "";
-  return hidden(p)
-    ? '<div class="ops-guide-mini">' +
-        btn(
-          "opsGuide",
-          "처음 사용 안내 보기",
-          p,
-          "textlink ops-gl",
-          "circle-help",
-        ) +
-        "</div>"
-    : box(p);
+  return hidden(p) ? (
+    <div className="ops-guide-mini">
+      {btn(
+        "opsGuide",
+        "처음 사용 안내 보기",
+        p,
+        "textlink ops-gl",
+        "circle-help",
+      )}
+    </div>
+  ) : (
+    box(p)
+  );
 }

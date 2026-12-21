@@ -1,8 +1,9 @@
+import { Fragment } from "react";
 import { useSimulationClock } from "./features/operations/simulation/Simulation";
 import { useLayoutEffect, useReducer, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { pages } from "./pages";
-import { Template } from "./Template";
+
 import { Ambient } from "./Ambient";
 import { apply, palette, presets, type Theme } from "./theme";
 import {
@@ -35,7 +36,7 @@ type Snapshot = {
   };
 };
 function Icon({ name, size = 19 }: { name: string; size?: number }) {
-  return <Template source={icon(name, size)} />;
+  return icon(name, size);
 }
 function Sidebar({ sections, current }: Snapshot) {
   return (
@@ -44,7 +45,7 @@ function Sidebar({ sections, current }: Snapshot) {
         <a className="brand" href="#/ops/status" aria-label="MOA 시작 화면">
           <img className="brand-mark" src="/assets/moa-mark.svg" alt="" />
           <span className="brand-word">
-            <Template source={MOA_WORD} />
+            {MOA_WORD}
             <small>Marketing Studio</small>
           </span>
         </a>
@@ -112,25 +113,19 @@ function App() {
   actions.more = () =>
     dialog(
       "전체 메뉴",
-      opsSections
-        .map(
-          ([group, items]) =>
-            '<p class="nav-label">' +
-            group +
-            "</p>" +
-            items
-              .map(
-                ([label, g, tabs]) =>
-                  '<a class="navitem" href="#/ops/' +
-                  tabs[0][0] +
-                  '">' +
-                  icon(g, 19) +
-                  label +
-                  "</a>",
-              )
-              .join(""),
-        )
-        .join(""),
+      opsSections.map(([group, items]) => (
+        <Fragment key={group}>
+          <>
+            <p className="nav-label">{group}</p>
+            {items.map(([label, g, tabs], index) => (
+              <a key={index} className="navitem" href={`#/ops/${tabs[0][0]}`}>
+                {icon(g, 19)}
+                {label}
+              </a>
+            ))}
+          </>
+        </Fragment>
+      )),
       "drawer",
     );
   useLayoutEffect(() => {

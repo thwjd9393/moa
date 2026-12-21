@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import type { Tenant } from "../../../store";
 import { useEffect } from "react";
 import {
   opsT,
@@ -28,28 +30,38 @@ import {
   err,
   commands,
 } from "../../../store";
-import { Screen, Template } from "../../../Template";
+import { Screen } from "../../../Screen";
 /* 시연용 고객사 · 시연 환경 기능(합성 데이터 · 시나리오 재생 · 오류 스위치)은 이 고객사에서만 켜진다 */
 export const OX_DEMO = "t-1";
-export const oxIsDemo = (t: any) => t && t.id === OX_DEMO;
+export const oxIsDemo = (t: Tenant) => t && t.id === OX_DEMO;
 export function oxDemoScope() {
   const T = opsT(),
     d = T.find(oxIsDemo),
-    others = T.filter((t: any) => !oxIsDemo(t)).map((t: any) => t.n);
+    others = T.filter((t) => !oxIsDemo(t)).map((t) => t.n);
   return (
-    '<section class="paper oxScope oxDemo"><div><b>' +
-    icon("building-2", 15) +
-    " 적용 대상 · " +
-    esc(d ? d.n : "시연용 고객사") +
-    " (시연용 고객사)</b><small>합성 데이터 · 시나리오 재생 · 데모 사이트 오류 스위치는 시연용 고객사에서만 켜져요. 이 화면도 시연용 고객사의 설정만 보여 줘요.</small></div><div><b>" +
-    icon("lock", 15) +
-    " 일반 고객사</b><small>" +
-    (others.length ? esc(others.join(" · ")) + "에는" : "일반 고객사에는") +
-    " 이 기능이 없어요. 실데이터와 섞이지 않아요.</small></div></section>"
+    <section className="paper oxScope oxDemo">
+      <div>
+        <b>
+          {icon("building-2", 15)} 적용 대상 · {esc(d ? d.n : "시연용 고객사")}{" "}
+          (시연용 고객사)
+        </b>
+        <small>
+          합성 데이터 · 시나리오 재생 · 데모 사이트 오류 스위치는 시연용
+          고객사에서만 켜져요. 이 화면도 시연용 고객사의 설정만 보여 줘요.
+        </small>
+      </div>
+      <div>
+        <b>{icon("lock", 15)} 일반 고객사</b>
+        <small>
+          {others.length ? esc(others.join(" · ")) + "에는" : "일반 고객사에는"}{" "}
+          이 기능이 없어요. 실데이터와 섞이지 않아요.
+        </small>
+      </div>
+    </section>
   );
 }
 /* 데모 사이트 오류 스위치 (F-060) · 메인 소개와 상담 연결 두 쪽 · 결제 없음 */
-export function oxFault(t: any) {
+export function oxFault(t: string) {
   if (!isOps()) return;
   const o = ox();
   o.fault = t;
@@ -71,12 +83,6 @@ export function oxLive() {
 export const oxDraft = { kind: "일반 방문", n: 100 };
 export function useSimulationClock() {
   useEffect(() => {
-    function remember(e: Event) {
-      const el = e.target as HTMLInputElement;
-      if (el.closest("#oxReplaySetup") && ["kind", "n"].includes(el.name))
-        (oxDraft as Record<string, any>)[el.name] = el.value;
-    }
-    document.addEventListener("input", remember);
     function oxLegacyDemo() {
       if (location.hash === "#/ops/demo")
         history.replaceState(
@@ -95,7 +101,7 @@ export function useSimulationClock() {
     }, 1000);
     return () => {
       clearInterval(timer);
-      document.removeEventListener("input", remember);
+
       window.removeEventListener("hashchange", oxLegacyDemo, true);
     };
   }, []);
@@ -117,92 +123,122 @@ const body = () => {
     : "해당 없음";
   const switches = oxCard(
     "데모 사이트 오류 스위치",
-    '<p>오류는 한 번에 하나만 선택할 수 있어요. 다음 재생부터 적용되며 10분 뒤 자동으로 해제돼요.</p><div class="inline">' +
-      OX_FAULTS.map((t) =>
-        oxB(t, "oxFault|" + t, o.fault === t ? "primary" : "secondary"),
-      ).join("") +
-      "</div>",
+    <>
+      <p>
+        오류는 한 번에 하나만 선택할 수 있어요. 다음 재생부터 적용되며 10분 뒤
+        자동으로 해제돼요.
+      </p>
+      <div className="inline">
+        {OX_FAULTS.map((t, index) => (
+          <Fragment key={index}>
+            {oxB(t, "oxFault|" + t, o.fault === t ? "primary" : "secondary")}
+          </Fragment>
+        ))}
+      </div>
+    </>,
     o.until
       ? oxB("수동 복구", "oxFault|정상", "secondary")
       : badge("정상", "ok"),
   );
   const setup = oxCard(
     "시나리오 재생",
-    '<div id="oxReplaySetup">' +
-      form(
+
+    <div
+      id="oxReplaySetup"
+      onInput={({ target }) => {
+        if (target instanceof HTMLInputElement && target.name === "n")
+          oxDraft.n = Number(target.value);
+        if (target instanceof HTMLSelectElement && target.name === "kind")
+          oxDraft.kind = target.value;
+      }}
+    >
+      {form(
         "oxReplay",
-        select(
-          "방문 유형",
-          "kind",
-          oxOpt(["일반 방문", "이탈 증가", "상담 집중"]),
-          oxDraft.kind,
-        ) +
-          input("합성 방문자 수", "n", oxDraft.n, {
+        <>
+          {select(
+            "방문 유형",
+            "kind",
+            oxOpt(["일반 방문", "이탈 증가", "상담 집중"]),
+            oxDraft.kind,
+          )}
+          {input("합성 방문자 수", "n", oxDraft.n, {
             type: "number",
             min: 1,
             max: 1000,
-          }) +
-          submit("시나리오 재생"),
-      ) +
-      "</div>",
+          })}
+          {submit("시나리오 재생")}
+        </>,
+      )}
+    </div>,
     badge(o.fault, o.until ? "warn" : "ok"),
   );
   const result = oxCard(
     "최근 재생 결과",
-    x
-      ? "<small>" +
-          esc(x.at) +
-          " · " +
-          esc(x.kind) +
-          " · " +
-          esc(x.fault) +
-          " · 합성 데이터</small>" +
-          OX_STEPS.map(
-            (t, i) =>
-              '<div class="oxLine"><b>' +
-              t +
-              "</b><span>" +
-              x.values[i] +
-              '건</span></div><div class="evTrack"><i style="width:' +
-              (100 * x.values[i]) / Math.max(1, x.values[0]) +
-              '%"></i></div>',
-          ).join("")
-      : "<p>방문 유형을 고르고 재생하면 상담 단계별 결과를 비교할 수 있습니다.</p>",
+    x ? (
+      <>
+        <small>
+          {esc(x.at)} · {esc(x.kind)} · {esc(x.fault)} · 합성 데이터
+        </small>
+        {OX_STEPS.map((t, i) => (
+          <Fragment key={i}>
+            <>
+              <div className="oxLine">
+                <b>{t}</b>
+                <span>{x.values[i]}건</span>
+              </div>
+              <div className="evTrack">
+                <i
+                  style={
+                    {
+                      width: `${(100 * x.values[i]) / Math.max(1, x.values[0])}%`,
+                    } as React.CSSProperties
+                  }
+                ></i>
+              </div>
+            </>
+          </Fragment>
+        ))}
+      </>
+    ) : (
+      <p>방문 유형을 고르고 재생하면 상담 단계별 결과를 비교할 수 있습니다.</p>
+    ),
   );
   return (
-    oxDemoScope() +
-    oxStats([
-      ["데모 사이트", "yeorum.example"],
-      ["현재 상태", o.fault],
-      ["자동 해제 예정", until],
-    ]) +
-    switches +
-    oxGrid(setup, result) +
-    oxCard(
-      "재생 이력",
-      oxTable(
-        ["시간", "시나리오", "상태", "방문", "상담 접수", "DM 연결"],
-        o.cases.map((x: any) => [
-          esc(x.at),
-          esc(x.kind),
-          esc(x.fault),
-          x.values[0],
-          x.values[3],
-          x.values[4],
-        ]),
-      ),
-    ) +
-    oxCard(
-      "상태 변경 이력",
-      oxTable(
-        ["변경 시각", "결과"],
-        o.events.map(([a, b]: any) => [esc(a), esc(b)]),
-      ),
-    )
+    <>
+      {oxDemoScope()}
+      {oxStats([
+        ["데모 사이트", "yeorum.example"],
+        ["현재 상태", o.fault],
+        ["자동 해제 예정", until],
+      ])}
+      {switches}
+      {oxGrid(setup, result)}
+      {oxCard(
+        "재생 이력",
+        oxTable(
+          ["시간", "시나리오", "상태", "방문", "상담 접수", "DM 연결"],
+          o.cases.map((x) => [
+            esc(x.at),
+            esc(x.kind),
+            esc(x.fault),
+            x.values[0],
+            x.values[3],
+            x.values[4],
+          ]),
+        ),
+      )}
+      {oxCard(
+        "상태 변경 이력",
+        oxTable(
+          ["변경 시각", "결과"],
+          o.events.map(([a, b]) => [esc(a), esc(b)]),
+        ),
+      )}
+    </>
   );
 };
 
-forms.oxReplay = (d: any, f: any) => {
+forms.oxReplay = (d, f) => {
   if (!isOps()) return;
   const o = oxLive(),
     n = +d.n;

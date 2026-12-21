@@ -16,8 +16,8 @@ import {
   oxA,
   commands,
 } from "../../../store";
-import { Screen, Template } from "../../../Template";
-export function oxRun(k: any, fail = false) {
+import { Screen } from "../../../Screen";
+export function oxRun(k: string, fail = false) {
   const c = fmState().saved[k],
     a = oxVersions(k),
     bad = fail;
@@ -37,23 +37,20 @@ export function oxRun(k: any, fail = false) {
 }
 const body = () => {
   const [k, g, n] = oxAgent(),
-    ls = ox().runs.filter((x: any) => x.k === k),
-    r = ls.find((x: any) => x.id === params().get("run")) || ls[0];
-  const timeline = r
-    ? "<small>" +
-      esc(r.id) +
-      " · " +
-      esc(r.at) +
-      "</small><h2>" +
-      esc(r.model) +
-      " · v" +
-      r.v +
-      "</h2><p>" +
-      r.tokens +
-      " 토큰 · " +
-      (r.bad ? "실패 · " + r.why : "정상 완료") +
-      "</p>" +
-      [
+    ls = ox().runs.filter((x) => x.k === k),
+    r = ls.find((x) => x.id === params().get("run")) || ls[0];
+  const timeline = r ? (
+    <>
+      <small>
+        {esc(r.id)} · {esc(r.at)}
+      </small>
+      <h2>
+        {esc(r.model)} · v{r.v}
+      </h2>
+      <p>
+        {r.tokens} 토큰 · {r.bad ? "실패 · " + r.why : "정상 완료"}
+      </p>
+      {[
         "요청 접수",
         "개인정보 가리기",
         "입력 검사",
@@ -62,61 +59,64 @@ const body = () => {
         "결과 저장",
       ]
         .slice(0, r.bad ? 4 : 6)
-        .map(
-          (x, i) =>
-            '<div class="oxItem oxLine"><b>0' +
-            (i + 1) +
-            "　" +
-            x +
-            "</b>" +
-            badge(
+        .map((x, i) => (
+          <div key={i} className="oxItem oxLine">
+            <b>
+              0{i + 1}　{x}
+            </b>
+            {badge(
               r.bad && i === 3 ? "실패" : "완료",
               r.bad && i === 3 ? "warn" : "ok",
-            ) +
-            "</div>",
-        )
-        .join("")
-    : "<p>시연 호출을 실행하면 이곳에서 단계별 결과를 볼 수 있어요.</p>";
+            )}
+          </div>
+        ))}
+    </>
+  ) : (
+    <p>시연 호출을 실행하면 이곳에서 단계별 결과를 볼 수 있어요.</p>
+  );
   return (
-    '<div class="oxLine">' +
-    oxSelect(k) +
-    '<div class="inline">' +
-    oxB("시간 초과 시연", "oxRun|" + k + "|true") +
-    oxB("시연 호출", "oxRun|" + k, "primary") +
-    "</div></div>" +
-    oxStats([
-      ["저장 모델", fmDesc(fmState().saved[k])],
-      ["공통 지침", "v" + oxVersions(k).length],
-      ["시연 호출", ls.length + "건"],
-      ["실패", ls.filter((x: any) => x.bad).length + "건"],
-    ]) +
-    oxGrid(
-      oxCard(
-        "실행 기록",
-        ls
-          .map(
-            (x: any) =>
-              '<a class="oxItem" href="#/ops/traces?agent=' +
-              k +
-              "&run=" +
-              x.id +
-              '"><b>' +
-              esc(x.at) +
-              " · " +
-              (x.bad ? "실패" : "성공") +
-              "</b><small>" +
-              esc(x.id) +
-              "</small></a>",
-          )
-          .join("") || "<small>아직 실행 기록이 없어요.</small>",
-      ),
-      oxCard(g + " · " + n, timeline),
-    ) +
-    '<div class="inline">' +
-    oxA("models?agent=" + k, "모델 변경") +
-    oxA("prompts?agent=" + k, "프롬프트 확인") +
-    oxA("evaluation?agent=" + k, "별도 평가 표본 보기") +
-    "</div>"
+    <>
+      <div className="oxLine">
+        {oxSelect(k)}
+        <div className="inline">
+          {oxB("시간 초과 시연", "oxRun|" + k + "|true")}
+          {oxB("시연 호출", "oxRun|" + k, "primary")}
+        </div>
+      </div>
+      {oxStats([
+        ["저장 모델", fmDesc(fmState().saved[k])],
+        ["공통 지침", "v" + oxVersions(k).length],
+        ["시연 호출", ls.length + "건"],
+        ["실패", ls.filter((x) => x.bad).length + "건"],
+      ])}
+      {oxGrid(
+        oxCard(
+          "실행 기록",
+          ls.length ? (
+            ls.map((x, index) => (
+              <a
+                key={index}
+                className="oxItem"
+                href={`#/ops/traces?agent=${k}&run=${x.id}`}
+              >
+                <b>
+                  {esc(x.at)} · {x.bad ? "실패" : "성공"}
+                </b>
+                <small>{esc(x.id)}</small>
+              </a>
+            ))
+          ) : (
+            <small>아직 실행 기록이 없어요.</small>
+          ),
+        ),
+        oxCard(g + " · " + n, timeline),
+      )}
+      <div className="inline">
+        {oxA("models?agent=" + k, "모델 변경")}
+        {oxA("prompts?agent=" + k, "프롬프트 확인")}
+        {oxA("evaluation?agent=" + k, "별도 평가 표본 보기")}
+      </div>
+    </>
   );
 };
 

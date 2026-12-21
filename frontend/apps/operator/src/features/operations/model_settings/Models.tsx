@@ -1,3 +1,12 @@
+type ModelConfig = { p: string; m: string; e: string };
+type ModelMap = Record<string, ModelConfig>;
+type Revision = {
+  names: string[];
+  before: ModelMap;
+  after: ModelMap;
+  time: string;
+};
+import { dispatch } from "../../../Screen";
 import {
   db,
   paint,
@@ -16,7 +25,7 @@ import {
   commands,
 } from "../../../store";
 let evLast = "";
-import { Screen, Template } from "../../../Template";
+import { Screen } from "../../../Screen";
 
 export const fmCatalog = {
   OpenAI: {
@@ -97,51 +106,61 @@ export const fmInitial = () =>
       { p: m.startsWith("GPT") ? "OpenAI" : "Google", m, e },
     ]),
   );
-export const fmState = () =>
+export type ModelState = { saved: ModelMap; history: Revision[] };
+export const fmState = (): ModelState =>
   (db.fmConfig ??= { saved: fmInitial(), history: [] });
-export let fmDraft: Record<string, any> | null = null,
+export let fmDraft: ModelMap | null = null,
   fmFilter = "",
   fmTab = 0;
 export const fmDiff = () =>
   fmAgents.filter(
     ([k]) => JSON.stringify(fmDraft![k]) !== JSON.stringify(fmState().saved[k]),
   );
-export const fmDesc = (c: any) => c.m + (c.e ? " · " + c.e : "");
-export function fmChange(k: any, f: any, v: any) {
+export const fmDesc = (c: ModelConfig) => c.m + (c.e ? " · " + c.e : "");
+export function fmChange(k: string, f: string, v: string) {
   const c = fmDraft![k];
+  if (f !== "p" && f !== "m" && f !== "e") return;
   c[f] = v;
-  if (f === "p") c.m = Object.keys((fmCatalog as Record<string, any>)[c.p])[0];
+  if (f === "p")
+    c.m = Object.keys(
+      (fmCatalog as Record<string, Record<string, string[]>>)[c.p],
+    )[0];
   if (f !== "e") {
-    const list = (fmCatalog as Record<string, any>)[c.p][c.m];
+    const list = (fmCatalog as Record<string, Record<string, string[]>>)[c.p][
+      c.m
+    ];
     c.e = list.includes(c.e) ? c.e : list[0] || "";
   }
   paint();
 }
-export function fmSelect(k: any, f: any, values: any, v: any, title: any) {
+export function fmSelect(
+  k: string,
+  f: string,
+  values: string[],
+  v: string,
+  title: string,
+) {
   return (
-    '<select aria-label="' +
-    title +
-    '" data-k="' +
-    k +
-    '" data-f="' +
-    f +
-    '" data-change="fmChange" ' +
-    (!values.length ? "disabled" : "") +
-    ">" +
-    (values.length ? values : ["고정"])
-      .map(
-        (x: any) =>
-          "<option " + (x === v ? "selected" : "") + ">" + x + "</option>",
-      )
-      .join("") +
-    "</select>"
+    <select
+      key={k + f + v}
+      defaultValue={v}
+      aria-label={title}
+      data-k={k}
+      data-f={f}
+      disabled={Boolean(!values.length ? "disabled" : "")}
+      onChange={(e) => dispatch("fmChange", e.currentTarget)}
+    >
+      {(values.length ? values : ["고정"]).map((x: string, index) => (
+        <option key={index}>{x}</option>
+      ))}
+    </select>
   );
 }
 export function fmStore() {
   if (!isOps()) return;
   const s = fmState(),
     diff = fmDiff();
-  if (!diff.length) return;
+  if (!diff.length || !fmDraft) return;
   const item = {
     time: new Date().toLocaleString("ko-KR"),
     before: structuredClone(s.saved),
@@ -160,37 +179,40 @@ export function fmStore() {
   fmTab | 0;
   notify(diff.length + "개 설정을 저장했습니다.");
 }
-export function fmRestore(i: any) {
+export function fmRestore(i: number) {
   const entry = fmState().history[i];
   entry.names.forEach(
-    (k: any) => (fmDraft![k] = structuredClone(entry.before[k])),
+    (k: string) => (fmDraft![k] = structuredClone(entry.before[k])),
   );
   fmTab = 0;
   fmFilter = "";
   paint();
   notify("변경 전 설정을 불러왔어요. 확인 후 저장하세요.");
 }
-export function fmRun(k: any) {
+export function fmRun(k: string) {
   const agent = fmAgents.find((a) => a[0] === k)!,
     c = fmState().saved[k];
   dialog(
     "시연 호출 미리보기",
-    '<div class="stack">' +
-      badge("외부 API 호출 없음", "info") +
-      "<h2>" +
-      agent[1] +
-      " · " +
-      agent[2] +
-      '</h2><p>저장된 설정으로 다음 요청을 구성합니다.</p><section class="paper stack">' +
-      info("에이전트 ID", k) +
-      info("제공사", c.p) +
-      info("모델", c.m) +
-      info("추론 강도", c.e || "별도 설정 없음") +
-      "</section>" +
-      (fmDiff().some((a) => a[0] === k)
-        ? "<p>저장 전 변경 사항은 이 요청에 포함되지 않습니다.</p>"
-        : "") +
-      "</div>",
+
+    <div className="stack">
+      {badge("외부 API 호출 없음", "info")}
+      <h2>
+        {agent[1]} · {agent[2]}
+      </h2>
+      <p>저장된 설정으로 다음 요청을 구성합니다.</p>
+      <section className="paper stack">
+        {info("에이전트 ID", k)}
+        {info("제공사", c.p)}
+        {info("모델", c.m)}
+        {info("추론 강도", c.e || "별도 설정 없음")}
+      </section>
+      {fmDiff().some((a) => a[0] === k) ? (
+        <p>저장 전 변경 사항은 이 요청에 포함되지 않습니다.</p>
+      ) : (
+        ""
+      )}
+    </div>,
   );
 }
 export function fmPage() {
@@ -211,73 +233,206 @@ export function fmPage() {
       const [k, g, n, desc] = a,
         c = fmDraft![k],
         dirty = diff.includes(a);
-      return `<tr class="${dirty ? "fmDirty" : target === a ? "evSelected" : ""}"><td>${g}</td><td><b>${n}</b><small>${desc}</small></td><td>${fmSelect(k, "p", Object.keys(fmCatalog), c.p, n + " 제공사")}</td><td>${fmSelect(k, "m", Object.keys((fmCatalog as Record<string, any>)[c.p]), c.m, n + " 모델")}</td><td>${fmSelect(k, "e", (fmCatalog as Record<string, any>)[c.p][c.m], c.e, n + " 추론 강도")}</td><td>${dirty ? badge("변경 중", "warn") : "저장됨"}</td><td class="ops-ra"><button class="textlink" value="${k}" data-click="fmRun">호출 보기 ↗</button><details class="ops-rmore"><summary aria-label="${n} 다른 기록 보기" title="다른 기록 보기">${icon("ellipsis", 16)}</summary><div><a class="evLink" href="#/ops/prompts?agent=${k}">프롬프트 →</a><a class="evLink" href="#/ops/traces?agent=${k}">실행 기록 →</a><a class="evLink" href="#/ops/evaluation?agent=${k}">평가 보기 →</a></div></details></td></tr>`;
-    })
-    .join("");
+      return (
+        <tr
+          key={k}
+          className={dirty ? "fmDirty" : target === a ? "evSelected" : ""}
+        >
+          <td>{g}</td>
+          <td>
+            <b>{n}</b>
+            <small>{desc}</small>
+          </td>
+          <td>
+            {fmSelect(k, "p", Object.keys(fmCatalog), c.p, n + " 제공사")}
+          </td>
+          <td>
+            {fmSelect(
+              k,
+              "m",
+              Object.keys(
+                (fmCatalog as Record<string, Record<string, string[]>>)[c.p],
+              ),
+              c.m,
+              n + " 모델",
+            )}
+          </td>
+          <td>
+            {fmSelect(
+              k,
+              "e",
+              (fmCatalog as Record<string, Record<string, string[]>>)[c.p][c.m],
+              c.e,
+              n + " 추론 강도",
+            )}
+          </td>
+          <td>{dirty ? badge("변경 중", "warn") : "저장됨"}</td>
+          <td className="ops-ra">
+            <button
+              className="textlink"
+              value={k}
+              onClick={(e) => dispatch("fmRun", e.currentTarget)}
+            >
+              호출 보기 ↗
+            </button>
+            <details className="ops-rmore">
+              <summary
+                aria-label={`${n} 다른 기록 보기`}
+                title="다른 기록 보기"
+              >
+                {icon("ellipsis", 16)}
+              </summary>
+              <div>
+                <a className="evLink" href={`#/ops/prompts?agent=${k}`}>
+                  프롬프트 →
+                </a>
+                <a className="evLink" href={`#/ops/traces?agent=${k}`}>
+                  실행 기록 →
+                </a>
+                <a className="evLink" href={`#/ops/evaluation?agent=${k}`}>
+                  평가 보기 →
+                </a>
+              </div>
+            </details>
+          </td>
+        </tr>
+      );
+    });
   return (
-    "" +
-    `
- <div class="fmSummary">${[["전체 에이전트", fmAgents.length + "개"], ...Object.keys(fmCatalog).map((p) => [p + " 배정", Object.values(s.saved).filter((c: any) => c.p === p).length + "개"]), ["저장 전 변경", diff.length + "건"]].map(([t, v]) => '<section class="paper"><small>' + t + "</small><strong>" + v + "</strong></section>").join("")}</div>
- <div class="fmBar"><button aria-pressed="${!fmTab}" data-click="fmTab|0">에이전트 설정</button><button aria-pressed="${!!fmTab}" data-click="fmTab|1">변경 이력 · ${s.history.length}</button><span></span>${fmTab ? "" : '<select aria-label="업무 필터" data-change="fmFilter"><option value="">전체 업무</option>' + groups.map((x) => "<option " + (x === fmFilter ? "selected" : "") + ">" + x + "</option>").join("") + "</select>"}</div>
- ${
-   fmTab
-     ? '<div class="stack">' +
-       (s.history
-         .map(
-           (h: any, i: any) =>
-             '<section class="paper stack"><b>' +
-             esc(h.time) +
-             " · MOA 운영자</b>" +
-             h.names
-               .map(
-                 (k: any) =>
-                   "<p>" +
-                   fmAgents
-                     .find((x) => x[0] === k)!
-                     .slice(1, 3)
-                     .join(" / ") +
-                   "　" +
-                   fmDesc(h.before[k]) +
-                   " → " +
-                   fmDesc(h.after[k]) +
-                   "</p>",
-               )
-               .join("") +
-             '<button class="secondary" value="' +
-             i +
-             '" data-click="fmRestore">변경 전 설정 불러오기</button></section>',
-         )
-         .join("") ||
-         '<section class="paper">저장된 변경 이력이 없습니다.</section>') +
-       "</div>"
-     : '<section class="paper fmTable"><div class="tablewrap"><table class="data-table"><thead><tr><th>업무</th><th>에이전트</th><th>제공사</th><th>모델</th><th>추론 강도</th><th>상태</th><th>저장 설정</th></tr></thead><tbody>' +
-       rows +
-       "</tbody></table></div></section>"
- }
- <div class="fmBar fmBottom"><small>모델과 추론 옵션은 시연 예시입니다. 설정은 이 브라우저에만 저장됩니다.</small><span></span><button class="secondary" data-click="fmDraft" ${diff.length ? "" : "disabled"}>변경 취소</button><button class="primary" data-click="fmStore" ${diff.length ? "" : "disabled"}>전체 변경 저장 (${diff.length})</button></div>`
+    <>
+      <div className="fmSummary">
+        {[
+          ["전체 에이전트", fmAgents.length + "개"],
+          ...Object.keys(fmCatalog).map((p) => [
+            p + " 배정",
+            Object.values(s.saved).filter((c) => c.p === p).length + "개",
+          ]),
+          ["저장 전 변경", diff.length + "건"],
+        ].map(([t, v], index) => (
+          <section key={index} className="paper">
+            <small>{t}</small>
+            <strong>{v}</strong>
+          </section>
+        ))}
+      </div>
+      <div className="fmBar">
+        <button
+          aria-pressed={!fmTab}
+          onClick={(e) => dispatch("fmTab|0", e.currentTarget)}
+        >
+          에이전트 설정
+        </button>
+        <button
+          aria-pressed={!!fmTab}
+          onClick={(e) => dispatch("fmTab|1", e.currentTarget)}
+        >
+          변경 이력 · {s.history.length}
+        </button>
+        <span></span>
+        {fmTab ? (
+          ""
+        ) : (
+          <select
+            key={fmFilter}
+            defaultValue={fmFilter}
+            aria-label="업무 필터"
+            onChange={(e) => dispatch("fmFilter", e.currentTarget)}
+          >
+            <option value="">전체 업무</option>
+            {groups.map((x, index) => (
+              <option key={index}>{x}</option>
+            ))}
+          </select>
+        )}
+      </div>
+      {fmTab ? (
+        <div className="stack">
+          {s.history.length ? (
+            s.history.map((h: Revision, i: number) => (
+              <section key={i} className="paper stack">
+                <b>{esc(h.time)} · MOA 운영자</b>
+                {h.names.map((k: string, index) => (
+                  <p key={index}>
+                    {fmAgents
+                      .find((x) => x[0] === k)!
+                      .slice(1, 3)
+                      .join(" / ")}
+                    　{fmDesc(h.before[k])} → {fmDesc(h.after[k])}
+                  </p>
+                ))}
+                <button
+                  className="secondary"
+                  value={i}
+                  onClick={(e) => dispatch("fmRestore", e.currentTarget)}
+                >
+                  변경 전 설정 불러오기
+                </button>
+              </section>
+            ))
+          ) : (
+            <section className="paper">저장된 변경 이력이 없습니다.</section>
+          )}
+        </div>
+      ) : (
+        <section className="paper fmTable">
+          <div className="tablewrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>업무</th>
+                  <th>에이전트</th>
+                  <th>제공사</th>
+                  <th>모델</th>
+                  <th>추론 강도</th>
+                  <th>상태</th>
+                  <th>저장 설정</th>
+                </tr>
+              </thead>
+              <tbody>{rows}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
+      <div className="fmBar fmBottom">
+        <small>
+          모델과 추론 옵션은 시연 예시입니다. 설정은 이 브라우저에만 저장됩니다.
+        </small>
+        <span></span>
+        <button
+          className="secondary"
+          disabled={Boolean(diff.length ? "" : "disabled")}
+          onClick={(e) => dispatch("fmDraft", e.currentTarget)}
+        >
+          변경 취소
+        </button>
+        <button
+          className="primary"
+          disabled={Boolean(diff.length ? "" : "disabled")}
+          onClick={(e) => dispatch("fmStore", e.currentTarget)}
+        >
+          전체 변경 저장 ({diff.length})
+        </button>
+      </div>
+    </>
   );
 }
 export function oxConnections() {
   return oxCard(
     "AI 제공사 · 시연",
-    Object.keys(fmCatalog)
-      .map(
-        (p) =>
-          '<div class="oxLine"><b>' +
-          p +
-          "</b>" +
-          badge("시연용", "info") +
-          "</div>",
-      )
-      .join(""),
+    Object.keys(fmCatalog).map((p, index) => (
+      <div key={index} className="oxLine">
+        <b>{p}</b>
+        {badge("시연용", "info")}
+      </div>
+    )),
   );
 }
 
 Object.assign(commands, {
-  fmChange: (e: HTMLInputElement) =>
-    fmChange(e.dataset.k, e.dataset.f, e.value),
-  fmRun: (e: HTMLInputElement) => fmRun(e.value),
-  fmFilter: (e: HTMLInputElement) => {
+  fmChange: (e: HTMLSelectElement | HTMLButtonElement) =>
+    e.dataset.k && e.dataset.f && fmChange(e.dataset.k, e.dataset.f, e.value),
+  fmRun: (e: HTMLSelectElement | HTMLButtonElement) => fmRun(e.value),
+  fmFilter: (e: HTMLSelectElement | HTMLButtonElement) => {
     fmFilter = e.value;
     paint();
   },
@@ -285,7 +440,8 @@ Object.assign(commands, {
     fmTab = Number(v);
     paint();
   },
-  fmRestore: (e: HTMLInputElement) => fmRestore(Number(e.value)),
+  fmRestore: (e: HTMLSelectElement | HTMLButtonElement) =>
+    fmRestore(Number(e.value)),
   fmDraft: () => {
     fmDraft = null;
     paint();
@@ -303,9 +459,7 @@ export function ModelsPage() {
         action={link("/ops/evaluation", "AI 평가", "secondary", "chart-column")}
         source={fmPage()}
       />
-      <div className="ox">
-        <Template source={oxConnections()} />
-      </div>
+      <div className="ox">{oxConnections()}</div>
     </>
   );
 }
