@@ -1,0 +1,75 @@
+/* 역할별 이용 흐름 — 로그인 · 약관 · 초대 · MOA 시작하기 · 설정 전 화면 (roleflow.js · 2026-12-16) */
+.rf-auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 16px;background:var(--app);outline:none}
+.rf-auth-in{display:flex;gap:20px;align-items:stretch;flex-wrap:wrap;justify-content:center;width:min(860px,100%)}
+.rf-card{flex:1 1 380px;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px 32px 26px;box-shadow:0 18px 48px -28px rgba(60,40,120,.35);display:flex;flex-direction:column;gap:14px}
+.rf-logo{display:block;align-self:flex-start;margin-bottom:6px;color:var(--ink,var(--text))}
+.rf-logo svg{height:30px;width:auto;display:block}
+.rf-card h1{font-size:24px;margin:0}
+.rf-lead{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.rf-card form{display:flex;flex-direction:column;gap:12px}
+.rf-card form .field{margin:0}
+.rf-card form button[type=submit]{justify-content:center;width:100%;margin-top:4px}
+.rf-card input[readonly]{background:var(--subtle);color:var(--muted)}
+.rf-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.rf-demo{flex:0 1 320px;background:var(--panel,var(--surface));border:1px dashed var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.rf-demo>b{display:flex;align-items:center;gap:6px;font-size:14px}
+.rf-demo>small{color:var(--muted);margin-bottom:4px}
+.rf-acc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer}
+.rf-acc:hover,.rf-acc:focus-visible{border-color:var(--primary);background:var(--hover)}
+.rf-acc span:last-child{display:flex;flex-direction:column;min-width:0}
+.rf-acc small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rf-acc .avatar{flex:none}
+.rf-note{display:flex;align-items:flex-start;gap:6px;color:var(--muted);font-size:12.5px;margin:6px 0 0;line-height:1.5}
+.rf-auth-foot{color:var(--muted);font-size:12px;margin:0}
+.rf-all{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--subtle)}
+.rf-terms{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px}
+.rf-term{padding:11px 14px;border-top:1px solid var(--line)}
+.rf-term:first-child{border-top:0}
+.rf-term label{display:flex;align-items:center;gap:8px;font-size:14px}
+.rf-term em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--primary)}
+.rf-term em.opt{color:var(--muted)}
+.rf-term details{margin:4px 0 0 24px;font-size:12.5px;color:var(--muted)}
+.rf-term details p{margin:4px 0 0;line-height:1.5}
+.rf-inv{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--subtle);border:1px solid var(--line)}
+.rf-inv>div{display:flex;flex-direction:column;gap:2px}
+.rf-inv small{color:var(--muted)}
+.rf-state{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+.rf-wide{justify-content:center}
+.rf-acct{justify-content:space-between;margin-top:4px}
+.rf-tlist{display:flex;flex-direction:column;gap:10px;padding-left:18px}
+.rf-tlist small{display:block;color:var(--muted)}
+
+/* MOA 시작하기 카드 · 설정 목록 */
+.rf-setup{display:flex;flex-direction:column;gap:14px}
+.rf-setup-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.rf-setup-h small{display:flex;align-items:center;gap:5px;color:var(--primary);font-weight:600}
+.rf-setup-h h2{margin:4px 0 4px;font-size:19px}
+.rf-setup-h p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.rf-ring{--p:0;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) calc(var(--p)*1%),var(--subtle) 0)}
+.rf-ring b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:13px}
+.rf-in-admin{margin-bottom:18px}
+.rf-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rf-step{display:flex;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);background:var(--surface)}
+.rf-step:first-child{border-top:0}
+.rf-step.done{background:var(--subtle)}
+.rf-step.done strong{color:var(--muted)}
+.rf-dot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--subtle);color:var(--muted);border:1px solid var(--line)}
+.rf-step.done .rf-dot{background:var(--primary);color:#fff;border-color:transparent}
+.rf-step-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rf-step-t small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.rf-step-a{display:flex;gap:6px;flex:none}
+
+/* 설정 전 화면 */
+.rf-empty{display:flex;flex-direction:column;gap:18px}
+.rf-empty-h{display:flex;gap:14px;align-items:flex-start}
+.rf-empty-h h2{margin:2px 0 4px;font-size:19px}
+.rf-empty-h p{margin:0;color:var(--muted);font-size:13.5px}
+.rf-empty-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+.rf-empty h3{font-size:14px;margin:0 0 10px}
+.rf-shows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rf-shows li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--text)}
+.rf-shows svg{flex:none;margin-top:3px;color:var(--primary)}
+.rf-home{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.rf-soon .inline{margin-top:4px}
+.rf-wgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:960px){.rf-empty-g,.rf-home,.rf-wgrid{grid-template-columns:1fr}.rf-step{flex-wrap:wrap}.rf-step-a{width:100%;padding-left:38px}}
