@@ -1,0 +1,24 @@
+.service-page {
+  display: grid;
+  gap: 24px;
+  color: var(--text);
+}
+.service-page h1 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  margin: 0;
+  color: var(--ink);
+}
+.service-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 40px);
+}
+.service-panel h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.service-panel p {
+  margin: 10px 0 24px;
+  color: var(--sub);
+}
