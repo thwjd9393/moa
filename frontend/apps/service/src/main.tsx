@@ -192,10 +192,12 @@ function App() {
   }
   function enter(n: number, agreed = false) {
     close();
-    if (n === 3)
-      return info(
-        "MOA 운영자는 별도의 OPS 앱에서 접속합니다. 이 미리보기에서는 고객사 계정을 선택해 주세요.",
+    if (n === 3) {
+      window.location.assign(
+        import.meta.env.VITE_OPERATOR_APP_URL || "http://127.0.0.1:5180/#/ops/status",
       );
+      return;
+    }
     setIdx(n);
     setPassword("");
     mark(false);
@@ -290,6 +292,7 @@ function App() {
         close();
         break;
       case "rfPick":
+        if (v === users[3].mail) return enter(3);
         setMail(v);
         setPassword("moa1234");
         setError("");
