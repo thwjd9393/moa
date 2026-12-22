@@ -1,0 +1,67 @@
+/* 화면 검수 다듬기 (2026-12-16) — 정렬 · 크기 · 어색한 디자인 보정. 마지막에 불러와 앞 규칙을 덮어쓴다 */
+
+/* 공통: 한국어 단어가 중간에서 끊기지 않게 (예: "상품 리/뷰", "확/인하세요") */
+body{word-break:keep-all;overflow-wrap:break-word}
+
+/* 오늘 브리핑: 새 캠페인 버튼을 다른 메뉴의 주요 버튼(알약형)과 같게 */
+.lv-new{border-radius:999px}
+/* 오늘 브리핑: 본문 시작선을 다른 메뉴와 같은 위치로 */
+@media (min-width:1101px){:root[data-lv] .main:has(>.lv){max-width:1580px;padding-inline:clamp(25px,3.6vw,64px)}}
+
+/* 통합 인박스: 수집 상태 접힘 카드의 빈 아래 여백 · 밑줄 제거 */
+.paper>details.fold:only-child{border-bottom:0;padding:0}
+
+/* 관제센터: 오류 목록의 단계 표시가 버튼 폭에 따라 들쭉날쭉하던 것 → 한 열로 정렬 */
+@media (min-width:901px){
+  .mn-row{grid-template-columns:minmax(0,1fr) 150px 200px}
+  .mn-row>:last-child{justify-self:end}
+}
+
+/* 전략 회의: 회의 종류 선택 카드를 본문 폭에 맞춰 반반으로 */
+.mt-kind{max-width:none}
+
+/* 콘텐츠 · 브랜드 거울 리포트: 행 오른쪽 진행 막대 위치를 상태 배지 폭과 무관하게 맞춤 */
+.in-rep>.badge{min-width:84px;justify-content:center;flex:none}
+
+/* 가상 전시장: 카드마다 막대 길이가 값 글자 수에 따라 달라지던 것 → 값 열 고정 */
+.ex-cc .cc-row{grid-template-columns:54px minmax(0,1fr) 132px}
+.ex-cc .cc-row b{text-align:right;justify-self:end}
+
+/* 성과: 운영 지표 타일과 '조치별 승인율' 제목 사이 간격 */
+.in-cl .section-heading:not(:first-child){margin-top:12px}
+
+/* 관리자 · 연결: 채널 이름 아래 보조 줄이 6px 들여써져 있던 것 정렬 */
+.ac-chh .rowtext small{margin-left:0}
+
+/* 관리자 · 멤버: 역할별 권한표 역할 열 폭을 같게 */
+@media (min-width:768px){.ad-perm{table-layout:fixed}.ad-perm th:first-child{width:34%}}
+
+/* 관리자 · 페르소나: AI 초안 카드의 확정 버튼 때문에 지우기가 혼자 줄바꿈되던 것 */
+.ct-persona .inline .primary{flex-basis:100%;min-height:36px}
+
+/* 관리자 · 승인 · 자동화: 한도 입력칸과 저장 버튼 높이 맞춤 · 안내문은 아래 줄로 */
+.ad-lim form .inline{align-items:flex-end}
+.ad-lim form .inline>.field{margin-bottom:0}
+.ad-lim form .inline .primary{min-height:41px}
+.ad-lim form .formhint{display:block;margin-top:8px}
+
+/* ops 상단: 맨 끝에 남던 구분선 숨김 */
+.topbar .toolbar>.divider:last-child,.topbar .toolbar>.divider:has(+.mobile-only:last-child){display:none}
+
+/* OPS에서 서비스 앱으로 돌아가는 전역 이동 링크 */
+.service-home-link{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--sub);font-size:12px;font-weight:650;white-space:nowrap}
+.service-home-link:hover{background:var(--subtle);border-color:var(--input);color:var(--link)}
+.crumb-separator{width:1px;height:18px;background:var(--line);flex:none;margin-inline:3px}
+@media(max-width:767px){.service-home-link{padding:6px 8px;font-size:11px;gap:4px}.crumb-separator{margin-inline:0}.topbar{gap:7px}}
+
+/* ops · 고객사: '시연용' 배지가 블록으로 늘어나 아이콘이 위로 떨어지던 것 */
+.ops-tn b .badge{display:inline-flex;gap:3px;width:auto;vertical-align:1px;margin-left:4px}
+
+/* ops: 카드 제목 크기를 다른 화면 카드 제목(20px)과 같게 */
+.ox>.paper>.oxLine:first-child>h3,.oxGrid>.paper>.oxLine:first-child>h3{font-size:20px}
+/* ops: 적용 대상 안내 카드 아래 간격이 다른 카드 사이보다 넓던 것 */
+.ox>.oxScope{margin-bottom:0}
+
+/* ops: 제목 아래로 옮긴 탭을 관리자 화면 탭과 같은 크기 · 간격으로 */
+.page-heading+.opsSubnav{gap:6px 20px;margin-bottom:18px}
+.page-heading+.opsSubnav a{font-size:14px;padding:10px 1px 12px}

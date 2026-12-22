@@ -1,0 +1,11 @@
+/* 팝업 머리 고정 (2026-12-17 사용자 요청)
+   통합 인박스 댓글 · DM 처리 팝업처럼 긴 팝업을 내려도 제목과 닫기 버튼이 있는 머리는 위에 남는다.
+   core.js dialog()가 여는 모든 팝업(#dialog)에 적용한다. 대화창 전체가 스크롤되므로 머리를 sticky로 붙인다 */
+#dialog > .dialog-head{
+  position:sticky;top:0;z-index:20;
+  background:var(--surface);
+  transition:box-shadow .16s ease;
+}
+/* 본문이 머리 밑으로 지나가기 시작하면 옅은 그림자로 경계를 보인다 */
+#dialog.is-scrolled > .dialog-head{box-shadow:0 6px 14px -10px rgba(38,21,29,.45)}
+@media (prefers-reduced-motion: reduce){#dialog > .dialog-head{transition:none}}

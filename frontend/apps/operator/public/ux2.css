@@ -1,0 +1,87 @@
+/* 개선 시안 2 · ux2.js 짝 — AI 표시 4종 · 적중률 · 전략 회의 */
+
+/* A. 4종 배지 — 색과 아이콘을 고정한다. 밝기도 달리해 색만으로 구분하지 않는다 */
+.badge.o4{font-weight:650}
+.badge.o4-draft{background:#6b3fd1;color:#fff}
+.badge.o4-ana{background:#f1ebff;color:#5a2fb8;box-shadow:inset 0 0 0 1px #cdb8f5}
+.badge.o4-rule{background:#e2f0f6;color:#18536b;box-shadow:inset 0 0 0 1px #b5d7e5}
+.badge.o4-human{background:#f3ece6;color:#5a4030;box-shadow:inset 0 0 0 1px #dccabb}
+.o4-ref{display:inline-flex;align-items:center;gap:4px;margin-left:4px;padding:1px 8px;border:1.5px dashed #b08a97;border-radius:999px;font-size:11.5px;font-weight:650;color:#6e4d5c;background:transparent;line-height:1.6;vertical-align:middle}
+:root[data-theme=dark] .badge.o4-ana{background:#2e2148;color:#d9c8ff;box-shadow:inset 0 0 0 1px #5a4790}
+:root[data-theme=dark] .badge.o4-rule{background:#16313b;color:#b7e3f2;box-shadow:inset 0 0 0 1px #2f5a69}
+:root[data-theme=dark] .badge.o4-human{background:#382a22;color:#f0dccb;box-shadow:inset 0 0 0 1px #6a5040}
+:root[data-theme=dark] .o4-ref{color:#f0d3de;border-color:#93727f}
+
+/* 표시 안내 */
+.o4-dot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:-4px}
+.o4-dot.o4-draft{background:#6b3fd1;color:#fff}.o4-dot.o4-ana{background:#f1ebff;color:#5a2fb8}.o4-dot.o4-rule{background:#e2f0f6;color:#18536b}.o4-dot.o4-human{background:#f3ece6;color:#5a4030}
+.o4-leg{gap:12px}
+.o4-legrow{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.o4-legrow p{margin:0;font-size:14px;color:var(--sub)}
+.o4-legrow>span{justify-self:start}
+
+/* B. 적중률 칩 */
+.o4-hit{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 8px;border-radius:999px;border:1px solid #b5d7e5;background:#f4fafc;color:#18536b;font-size:11.5px;font-weight:650;line-height:1.5;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+button.o4-hit{cursor:pointer}button.o4-hit:hover{background:#e2f0f6}
+.o4-hit.low{border-style:dashed;border-color:#b08a97;background:transparent;color:#6e4d5c}
+.o4-hit.none{border-style:dashed;color:var(--muted);background:transparent;border-color:var(--line)}
+.o4-hitline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.o4-hitline .o4-hit{margin-left:0}
+.o4-hitline small{color:var(--muted);font-size:12px}
+:root[data-theme=dark] .o4-hit{background:#16313b;color:#b7e3f2;border-color:#2f5a69}
+
+/* C. 회의 전 사실 · 규모 */
+.o4-facts{border:1.5px solid #b5d7e5;margin-bottom:16px}
+.o4-fk{font-size:12px;color:var(--muted);font-weight:600}
+.o4-scale{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--subtle)}
+.o4-scale>div{display:grid;gap:3px;flex:1;min-width:260px}
+.o4-scale small{color:var(--sub)}
+.o4-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#f4fafc;border:1px solid #d6e9f1;font-size:14px}
+.o4-strip .o4-stxt{flex:1;min-width:260px}
+.o4-strip b{margin-right:6px}
+.o4-strip small{color:var(--muted)}
+:root[data-theme=dark] .o4-strip{background:#16313b;border-color:#2f5a69}
+
+/* 결과는 이견부터 */
+.o4-split{border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.o4-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.o4-col{border-radius:12px;padding:12px 14px;background:var(--subtle)}
+.o4-col.s{background:#fff4e5;border:1px solid #f0d2a6}
+.o4-col h3{display:flex;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.o4-col h3 b{margin-left:auto;font-size:12px;color:var(--muted)}
+.o4-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.o4-col li{display:grid;gap:3px;justify-items:start}
+.o4-col li strong{font-size:14px;color:var(--ink)}
+.o4-col li small{font-size:12.5px;color:var(--sub);line-height:1.5}
+:root[data-theme=dark] .o4-col.s{background:#3a2f1a;border-color:#8a6a2a}
+
+/* D. 홈 선정 이유 */
+.o4-who{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:12px;color:#18536b;font-weight:600}
+@media (max-width:1100px){.o4-cols{grid-template-columns:1fr}}
+.lv-ai{flex-wrap:wrap}
+.lv-ai .o4-who,.lv-why .o4-who{display:flex;flex-basis:100%;margin:4px 0 0}
+
+/* 회의 전 규칙 사실 · 호버 칩 */
+.o4-facts{padding:0;border:0;background:none;box-shadow:none}
+.o4-tips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.o4-tlabel{font-size:12px;color:var(--muted);margin-right:2px}
+.o4-tip{position:relative;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#eef7fa;border:1px solid #cfe5ee;color:#245e73;font-size:12.5px;cursor:help;outline:none}
+.o4-tip>b{font-weight:700;color:var(--ink)}
+.o4-tip:hover,.o4-tip:focus-visible{border-color:#7fb6ca;background:#e3f2f7}
+.o4-pop{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:40;width:300px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 28px rgba(30,20,60,.16);color:var(--ink);cursor:default;white-space:normal;text-align:left}
+.o4-pop::before{content:"";position:absolute;left:18px;top:-6px;width:10px;height:10px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.o4-tip:hover .o4-pop,.o4-tip:focus .o4-pop,.o4-tip:focus-within .o4-pop{display:grid;gap:5px}
+.o4-pop>small{font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.o4-pop>strong{font-size:14px}
+.o4-pop>span{font-size:12.5px;color:var(--sub);line-height:1.5}
+.o4-pop>em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.o4-popwide{width:380px}
+.o4-popwide ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+.o4-popwide li{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:#f4fafc;border:1px solid #d6e9f1}
+.o4-popwide li span{font-size:12px;color:var(--sub);line-height:1.45}
+.o4-tipone{padding:5px 12px;font-size:13px}
+.o4-strip{padding:8px 12px;background:none;border-style:dashed}
+/* 사용 가이드 안 표시 4종 */
+.o4-guide .o4-leg{padding:6px 4px 10px 30px}
+:root[data-theme=dark] .o4-tip{background:#16313b;border-color:#2f5a69;color:#9fd3e4}
+:root[data-theme=dark] .o4-popwide li{background:#16313b;border-color:#2f5a69}

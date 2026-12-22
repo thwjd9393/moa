@@ -1,0 +1,50 @@
+/* 운영자 화면(/ops) — 디자인스타일가이드 v0.6 2.4 ~ 2.8 다크 열 고정(2.11 "늘 어두운 화면"). ops-theme.js가 html에 data-ops="on"을 붙인다 */
+:root[data-ops=on]:not([data-ambient]){color-scheme:dark;
+  --app:#17151f;--surface:#211f2c;--subtle:#2c2939;--selected:#3a2d50;--muted-bg:#2a2836;
+  --line:#373445;--input:#797187;--ink:#faf9ff;--text:#efedf9;--sub:#cdc8de;--muted:#aaa7bc;
+  --primary:#c18dfd;--hover:#cfabfa;--pressed:#b07af0;--link:#d1a5ff;--accent:#c18dfd;--pink:#c18dfd;
+  --chart:#c18dfd;--band:#403158;--blossom:#7752a5;--mint:#233e3b;--panel:0 12px 40px rgba(0,0,0,.27);
+  --good:#9ff0d4;--good-bg:#173a31;--warn:#f5cf86;--warn-bg:#3f3115;--bad:#ffaab3;--bad-bg:#47191f;
+  --info:#b3c8ff;--info-bg:#1e2a47;--ai:#cdbaff;--ai-bg:#2f2350;
+  --amb-on:#281240;--amb-ig:#ff9fc0;--amb-yt:#ffaab3;--amb-fb:#b3c8ff;
+  --lv-soft:#35274a;--lv-rail:#3e374e;--lv-btn:#281240;--lv-ai:#dfbbff;--lv-hint:#2a2736;--lv-warn:#ffaab3;--lv-bg:#2a2836;--lv-aa:#d1a5ff;--lv-shadow:0 2px 8px rgba(17,12,29,.10);
+  --c1:#c18dfd;--c2:#86c5ef;--c3:#7fd6b1;--c4:#ff9fc0;--c5:#f2b45c;--c6:#aaa7bc;--grid:#373445;--refband:#2c2939}
+/* 셸(2.6) — 사이드 · 상단 바는 bg.surface 한 면 · 현재 메뉴는 bg.selected + text.link 굵게 */
+:root[data-ops=on]:not([data-ambient]) .sidebar{background:var(--surface);border-right:1px solid var(--line)}
+:root[data-ops=on]:not([data-ambient]) .topbar{background:var(--surface);border-bottom:1px solid var(--line)}
+:root[data-ops=on]:not([data-ambient]) .navitem{color:var(--sub)}
+:root[data-ops=on]:not([data-ambient]) .navitem:hover{background:var(--subtle);color:var(--text)}
+:root[data-ops=on]:not([data-ambient]) .navitem.active{background:var(--selected);color:var(--link);font-weight:710;box-shadow:none}
+:root[data-ops=on]:not([data-ambient]) .navitem.active svg{color:var(--link)}
+:root[data-ops=on]:not([data-ambient]) ::selection{background:#3a2d50;color:#faf9ff}
+/* 버튼(5.1) — Primary는 라벤더 바탕 + text.on-primary · 포커스는 focus.ring 2px */
+:root[data-ops=on]:not([data-ambient]) .primary{background:var(--primary);border-color:var(--primary);color:#281240}
+:root[data-ops=on]:not([data-ambient]) .primary:hover{background:var(--hover);border-color:var(--hover)}
+:root[data-ops=on]:not([data-ambient]) .primary:active{background:var(--pressed)}
+:root[data-ops=on] :focus-visible{outline:2px solid #d1a5ff;outline-offset:2px}
+/* 상태 배지(2.5 · 2.7) — 다크 쌍 */
+:root[data-ops=on]:not([data-ambient]) .badge.ok{background:var(--good-bg);color:var(--good)}
+:root[data-ops=on]:not([data-ambient]) .badge.warn{background:var(--warn-bg);color:var(--warn)}
+:root[data-ops=on]:not([data-ambient]) .badge.danger{background:var(--bad-bg);color:var(--bad)}
+:root[data-ops=on]:not([data-ambient]) .badge.info{background:var(--info-bg);color:var(--info)}
+:root[data-ops=on]:not([data-ambient]) .badge.ai{background:var(--ai-bg);color:var(--ai)}
+:root[data-ops=on]:not([data-ambient]) .badge.muted{background:#3a2a31;color:#e3cdd5}
+/* 카드(5.4) — 다크 그림자 */
+:root[data-ops=on]:not([data-ambient]) :is(.paper,.ops-guard,.ops-al){box-shadow:0 2px 8px rgba(17,12,29,.10)}
+/* 표(5.3) — 운영자 화면은 조밀 36px · 머리는 bg.subtle + text.secondary · 고정 */
+:root[data-ops=on] main .data-table :is(th,td){padding:7px 12px}
+:root[data-ops=on] main .data-table thead th{background:var(--subtle);color:var(--sub);font-size:13px;font-weight:620;position:sticky;top:0;z-index:10}
+:root[data-ops=on] main .data-table thead th:first-child{border-top-left-radius:8px}
+:root[data-ops=on] main .data-table thead th:last-child{border-top-right-radius:8px}
+:root[data-ops=on] main .data-table tbody tr:hover>*{background:color-mix(in srgb,var(--subtle) 55%,transparent)}
+/* 행 행동(5.1 Row action) — 행마다 하나 + 나머지는 더보기 */
+.ops-ra{white-space:nowrap}
+.ops-ra>.textlink{vertical-align:middle}
+.ops-rmore{display:inline-block;vertical-align:middle;margin-left:4px}
+.ops-rmore>summary{list-style:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--sub);cursor:pointer}
+.ops-rmore>summary::-webkit-details-marker{display:none}
+.ops-rmore>summary:hover,.ops-rmore[open]>summary{background:var(--subtle);color:var(--link)}
+.ops-rmore>div{display:grid;gap:2px;padding:6px 0 2px}
+.ops-rmore>div a{white-space:nowrap}
+/* 고객사 이름 옆 "시연용" 배지가 격자로 늘어나 두 줄이 되던 것 바로잡기 */
+.ops-tn b>.badge{display:inline-flex;align-items:center;margin-left:6px;vertical-align:1px;font-weight:650}
