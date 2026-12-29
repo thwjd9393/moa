@@ -7,4 +7,8 @@ This branch contains a first-pass screen and a local demo calculation bridge.
 - `api.ts` calls the local-only `/dev/performance/measure` endpoint in `backend/app/domains/planning/performance/demo_api.py`.
 - `periods.py` contains deterministic period and metric calculations for the demo.
 
-The 2026-12-29 shared API and DB design marks the performance menu as on hold. This prototype endpoint is not a shared production API, does not read the production DB, and does not implement authentication or tenant isolation. Production API/DB integration must wait for the performance scope and contract to be approved.
+## Shared design and implementation status
+
+The 2026-12-29 [API design](../../../../../../../docs/requirements/API설계서.md) (§2.51 and §3.53) defines 15 performance endpoints in the API-670–689 range. The [database design](../../../../../../../docs/requirements/데이터베이스설계서.md) (§2.36) includes eight performance tables in phase one. The mirror report and selected cross-feature integrations are deferred.
+
+This screen uses demo data and a local calculation endpoint. Shared performance routes, database persistence, authentication, tenant isolation and live GA4 or AI results are not connected here. The CSV preview and browser print flow demonstrate the UI only.
