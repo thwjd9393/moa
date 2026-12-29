@@ -1,9 +1,10 @@
-# frontend/apps/service/src/features/planning/performance
+# Performance screen prototype
 
-**담당: 박서윤**
+This branch contains a first-pass screen and a local demo calculation bridge.
 
-역할: performance View 작성 예정 위치
+- `PerformancePage.tsx`, `Results.tsx`, `Upload.tsx`, and `Meter.tsx` render the prototype UI.
+- `mock.ts` provides demo campaign and period data.
+- `api.ts` calls the local-only `/dev/performance/measure` endpoint in `backend/app/domains/planning/performance/demo_api.py`.
+- `periods.py` contains deterministic period and metric calculations for the demo.
 
-입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다.
-
-현재는 폴더 설명/설정 준비 단계입니다. 화면·업무 기능·실제 Agent·로그인/RLS를 구현한 상태가 아닙니다.
+The 2026-12-29 shared API and DB design marks the performance menu as on hold. This prototype endpoint is not a shared production API, does not read the production DB, and does not implement authentication or tenant isolation. Production API/DB integration must wait for the performance scope and contract to be approved.
