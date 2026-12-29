@@ -1,0 +1,86 @@
+.budget-page {
+  grid-template-columns: minmax(0, 1fr);
+  --rail: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  --danger: var(--bad, #b4263d);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:root[data-theme="dark"] .budget-page { --danger: var(--bad, #ffabbb); }
+.budget-page :is(.bg-head, .bg-actions, .bg-actions label, .bg-amount) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.budget-page .bg-head { justify-content: space-between; flex-wrap: wrap; }
+.budget-page .bg-head p, .budget-page .bg-note, .budget-page small {
+  display: block; color: var(--sub); font-size: 14px; margin: 6px 0 0;
+}
+.budget-page .bg-summary {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--surface); overflow: hidden;
+}
+.budget-page .bg-summary > div {
+  padding: clamp(18px, 2.5vw, 32px); color: var(--sub);
+}
+.budget-page .bg-summary > div + div { border-left: 1px solid var(--line); }
+.budget-page .bg-summary > div:last-child { background: var(--subtle); }
+.budget-page .bg-summary strong {
+  display: block; font-size: clamp(21px, 2.2vw, 30px);
+  margin-top: 6px; letter-spacing: -.035em; color: var(--ink);
+}
+.budget-page .bg-summary > div:last-child strong { color: var(--link); }
+.budget-page .bg-summary > .bg-over:last-child strong, .budget-page .bg-error {
+  color: var(--danger);
+}
+.budget-page fieldset { min-width: 0; padding: 0; margin: 14px 0 0; border: 0; }
+.budget-page :is(.bg-rows, .bg-diff) { list-style: none; padding: 0; margin: 0; }
+.budget-page :is(.bg-rows li, .bg-edit-row, .bg-diff li) {
+  display: grid; grid-template-columns: minmax(132px, 1fr) minmax(110px, 2fr) minmax(160px, 1fr);
+  align-items: center; gap: 22px; padding: 21px 0; border-bottom: 1px solid var(--rail);
+}
+.budget-page .bg-rows small { margin: 2px 0 0; font-size: 13px; }
+.budget-page b { color: var(--ink); }
+.budget-page .bg-track { border-radius: 6px; background: var(--rail); overflow: hidden; }
+.budget-page .bg-track i { height: 12px; display: block; background: var(--chart); border-radius: inherit; }
+.budget-page .bg-value { text-align: right; font-weight: 650; }
+.budget-page .bg-value span {
+  color: var(--sub); font-size: 14px; display: inline-block; min-width: 60px; font-weight: 500;
+}
+.budget-page .bg-actions { flex-wrap: wrap; min-width: 0; }
+.budget-page .service-panel { min-width: 0; }
+.budget-page input[type="file"] { flex: 1 1 240px; width: 100%; }
+.budget-page .bg-actions label { gap: 4px; }
+.budget-page .bg-end { justify-content: flex-end; margin-top: 22px; }
+.budget-page .bg-edit-row { grid-template-columns: 1fr 1fr 1.55fr; gap: 14px; padding: 14px 0; }
+.budget-page .bg-total { background: var(--subtle); border-radius: 12px; padding: 14px; }
+.budget-page input { accent-color: var(--primary); min-width: 0; max-width: 100%; }
+.budget-page input:not([type]) {
+  width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--input);
+  padding: 9px 10px; border-radius: 10px;
+}
+.budget-page input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.budget-page input[type="checkbox"] { width: 17px; height: 17px; }
+.budget-page .bg-amount { min-width: 0; }
+.budget-page .bg-amount input { text-align: right; }
+.budget-page .bg-diff li { grid-template-columns: 1fr 1.4fr 1.5fr; }
+.budget-page .bg-note { margin: 20px 0 10px; }
+.budget-page .bg-error, .budget-page .bg-ok { margin: 16px 0 0; font-weight: 600; }
+.budget-page .bg-ok { color: var(--link); }
+.budget-page .bg-empty { text-align: center; padding: 32px 0; }
+@media (max-width: 810px) {
+  .budget-page .bg-summary { grid-template-columns: 1fr; }
+  .budget-page .bg-summary > div {
+    display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; padding: 12px 18px;
+  }
+  .budget-page .bg-summary > div + div { border: 0; border-top: 1px solid var(--line); }
+  .budget-page .bg-summary strong { text-align: right; font-size: 20px; margin: 0; }
+  .budget-page .bg-summary small { grid-column: 1 / -1; margin: 0; font-size: 12px; }
+  .budget-page .bg-rows li { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .budget-page .bg-track { grid-column: 1 / -1; grid-row: 2; }
+  .budget-page .bg-track i { height: 8px; }
+  .budget-page :is(.bg-edit-row, .bg-diff li) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .budget-page .bg-value span { display: block; }
+}

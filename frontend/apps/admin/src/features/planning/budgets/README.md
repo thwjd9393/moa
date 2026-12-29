@@ -1,9 +1,7 @@
-# frontend/apps/admin/src/features/planning/budgets
+# Budget feature
 
-**담당: 박서윤**
+Owner: 박서윤 · WBS F-038 · issue #56
 
-역할: budgets View 작성 예정 위치
+This first pass provides the annual marketing-budget screen, editable allocation rows, validation/remaining-budget summaries, and CSV template/preview flow. The view calls the feature API client; it does not decide server business rules or access the database.
 
-입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다.
-
-현재는 폴더 설명/설정 준비 단계입니다. 화면·업무 기능·실제 Agent·로그인/RLS를 구현한 상태가 아닙니다.
+The current interface uses the shared design tokens and components. Confirm the final route and API mounting with the shared application before merging. Campaign-level budget linkage, actual spend, and enforcement are outside this feature's current scope.
