@@ -1,46 +1,45 @@
-"""F-038 tables. The shared migration owns tenants, users, RLS and grants."""
+"""F-038 tables matching the shared 2026-12-29 DB design."""
 from sqlalchemy import (
     BigInteger, Boolean, CheckConstraint, Column, DateTime, ForeignKey,
-    ForeignKeyConstraint, Index, Integer, MetaData, String, Table, UniqueConstraint,
-    Uuid, func, text,
+    ForeignKeyConstraint, Index, MetaData, SmallInteger, String, Table,
+    Text, UniqueConstraint, Uuid, func, text,
 )
 
 
 def define_tables(metadata: MetaData):
-    def common():
-        return [
-            Column("tenant_id", Uuid, ForeignKey("moa.tenants.id"), primary_key=True,
-                   server_default=text("moa.current_tenant_id()")),
-            Column("id", Uuid, primary_key=True),
-            Column("created_by", Uuid, ForeignKey("moa.users.id")),
-            Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
-            Column("updated_at", DateTime(timezone=True), nullable=False,
-                   server_default=func.now(), onupdate=func.now()),
-        ]
-
     budgets = Table(
-        "budgets", metadata, *common(),
-        Column("budget_year", Integer, nullable=False),
-        Column("marketing_budget_krw", BigInteger, nullable=False),
-        Column("version", Integer, nullable=False, server_default="0"),
-        CheckConstraint("marketing_budget_krw >= 0 AND version >= 0"),
-        UniqueConstraint("tenant_id", "budget_year", name="uq_budgets_year"),
-        Index("ix_budgets_creator", "tenant_id", "created_by"),
+        "budgets", metadata,
+        Column("tenant_id", Uuid, ForeignKey("moa.tenants.id"), primary_key=True,
+               server_default=text("moa.current_tenant_id()")),
+        Column("year", SmallInteger, nullable=False),
+        Column("marketing_budget_krw", BigInteger),
+        Column("updated_by", Uuid, ForeignKey("moa.users.id")),
+        Column("version", SmallInteger, nullable=False, server_default="0"),
+        Column("updated_at", DateTime(timezone=True), nullable=False,
+               server_default=func.now(), onupdate=func.now()),
+        CheckConstraint("year BETWEEN 2020 AND 2100"),
+        CheckConstraint("marketing_budget_krw IS NULL OR marketing_budget_krw >= 0"),
+        CheckConstraint("version >= 0"),
         schema="moa", comment="moa:group=G1",
     )
     rows = Table(
-        "budget_rows", metadata, *common(),
-        Column("budget_id", Uuid, nullable=False),
-        Column("position", Integer, nullable=False),
-        Column("code", String(24), nullable=False),
-        Column("name", String(60), nullable=False),
+        "budget_rows", metadata,
+        Column("tenant_id", Uuid, primary_key=True,
+               server_default=text("moa.current_tenant_id()")),
+        Column("id", Uuid, primary_key=True),
+        Column("kind", Text, nullable=False),
+        Column("key", String(60), nullable=False),
+        Column("label", String(60), nullable=False),
         Column("amount_krw", BigInteger, nullable=False),
-        Column("carryover_allowed", Boolean, nullable=False),
-        Column("transfer_allowed", Boolean, nullable=False),
+        Column("carryover_allowed", Boolean, nullable=False, server_default=text("false")),
+        Column("transfer_allowed", Boolean, nullable=False, server_default=text("false")),
+        Column("is_reserve", Boolean, nullable=False, server_default=text("false")),
+        Column("position", SmallInteger, nullable=False),
+        CheckConstraint("kind IN ('channel', 'means')"),
         CheckConstraint("amount_krw >= 0 AND position >= 0"),
-        ForeignKeyConstraint(["tenant_id", "budget_id"], ["moa.budgets.tenant_id", "moa.budgets.id"]),
-        UniqueConstraint("tenant_id", "budget_id", "name", name="uq_budget_rows_name"),
-        Index("ix_budget_rows_creator", "tenant_id", "created_by"),
+        ForeignKeyConstraint(["tenant_id"], ["moa.budgets.tenant_id"], ondelete="CASCADE"),
+        UniqueConstraint("tenant_id", "kind", "key", name="uq_budget_rows_key"),
+        Index("ix_budget_rows_order", "tenant_id", "kind", "position"),
         schema="moa", comment="moa:group=G1",
     )
     return budgets, rows

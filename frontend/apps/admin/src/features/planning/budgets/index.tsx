@@ -56,14 +56,24 @@ function Editor({ draft, update }: { draft: Draft; update: (value: Draft) => voi
       <Amount label="마케팅 예산" value={draft.total} update={total => update({ ...draft, total })} />
     </div>
     {draft.rows.map((row, i) => <div className="bg-edit-row" key={i}>
-      {row.code === "custom" ? <input aria-label={"기타 항목 " + (i - 3)} maxLength={60} required
-        placeholder="예: 체험단 운영" value={row.name} onChange={e => change(i, { name: e.target.value })} /> : <b>{row.name}</b>}
+      {row.code === "custom" ? <>
+        <select aria-label={row.name || "배분 종류"} value={row.kind}
+          onChange={e => change(i, { kind: e.target.value as Allocation["kind"] })}>
+          <option value="channel">채널</option><option value="means">수단</option>
+        </select>
+        <input aria-label={"배분 항목 " + (i + 1)} maxLength={60} required
+          placeholder="예: 체험단 운영" value={row.name} onChange={e => change(i, { name: e.target.value, label: e.target.value })} />
+        <input aria-label={row.name + " 식별 키"} maxLength={60} pattern="[a-z0-9_-]+" required
+          placeholder="예: sampling" value={row.key} onChange={e => change(i, { key: e.target.value })} />
+      </> : <b>{row.kind === "channel" ? "채널 · " : "수단 · "}{row.name}</b>}
       <Amount label={row.name || "기타 항목"} value={row.amount} update={amount => change(i, { amount })} />
       <div className="bg-actions">
         <label><input type="checkbox" checked={row.carryover_allowed}
           onChange={e => change(i, { carryover_allowed: e.target.checked })} /> 이월 가능</label>
         <label><input type="checkbox" checked={row.transfer_allowed}
           onChange={e => change(i, { transfer_allowed: e.target.checked })} /> 전용 가능</label>
+        <label><input type="checkbox" checked={row.is_reserve}
+          onChange={e => change(i, { is_reserve: e.target.checked })} /> 예비</label>
         {row.code === "custom" && <Button variant="quiet" aria-label={(row.name || "기타 항목") + " 삭제"}
           onClick={() => update({ ...draft, rows: draft.rows.filter((_, j) => j !== i) })}>삭제</Button>}
       </div>
@@ -160,13 +170,13 @@ function AnnualBudget({ year, canEdit, request }: BudgetProps) {
       </div>
       <fieldset disabled={busy}>
         {draft ? <Editor draft={draft} update={setDraft} /> : importing ? <>
-          <p className="bg-note">양식에는 현재 배분 내역이 들어 있어요. 파일에서 빠진 항목은 기존 값을 유지해요.</p>
+          <p className="bg-note">CSV 검토는 미리보기만 만들어요. 확인 후 저장을 눌러야 실제 예산이 바뀝니다.</p>
           <div className="bg-actions">
-            <Button variant="secondary" onClick={() => run(api.download)}>CSV 양식 받기</Button>
+            <Button variant="secondary" onClick={() => run(() => api.download(true))}>빈 CSV 양식 받기</Button>
             <input type="file" aria-label="예산 CSV 선택" accept=".csv,text/csv" onChange={e => {
               const file = e.target.files?.[0];
               setPreview(undefined);
-              if (file) void run(async () => setPreview(await api.preview(file, data.version)));
+              if (file) void run(async () => setPreview(await api.preview(file)));
             }} />
           </div>
           {preview && <Review data={data} preview={preview} />}

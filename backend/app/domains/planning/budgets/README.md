@@ -2,12 +2,11 @@
 
 Owner: 박서윤 · WBS F-038 · issue #56
 
-This first pass implements the annual marketing budget and its allocation rows. It includes SQLAlchemy table definitions, request/response schemas, service rules, controller routes, and CSV preview/template helpers.
+This module follows the shared DB/API design dated 2026-12-29. It defines one current-year budget per tenant and channel/means allocation rows, with row keys kept stable across saves.
 
-Implemented behavior:
-- Customer-admin-only writes, authenticated tenant scoping, and optimistic version checks.
-- Total budget and allocation validation; the allocation total cannot exceed the marketing budget.
-- CSV template download and preview before saving; upload is expected to pass the shared file-scan dependency.
-- Audit callback is supplied by the shared server. This module does not own the common authentication, tenant/RLS, or audit infrastructure.
+- API-320 reads `/admin/budget`, with CSV export and blank-template options.
+- API-321 saves a full budget through `If-Match`, validates totals, and calls the shared audit callback.
+- API-322 checks an uploaded CSV and returns a preview and row errors without saving.
+- Authentication, tenant scoping, upload scanning, migrations and audit storage remain shared-server responsibilities.
 
-Integration note: routes and table metadata are exposed through factory functions so the shared application can mount them. Verify the shared app wiring and migration before treating the feature as deployed. No campaign-budget enforcement or actual-spend tracking is included.
+Campaign-level budget linkage and actual spend are outside F-038.

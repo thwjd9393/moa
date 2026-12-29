@@ -1,23 +1,12 @@
-"""F-038. The client supplies only the plan, never the tenant, totals or permissions."""
-from datetime import datetime
+"""API-320 to API-322 contracts from the shared API design."""
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 from unicodedata import normalize
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-# Exact across the JS and Python boundary.
 MAX_KRW = 2**53 - 1
-MAX_ROWS = 100
-DEFAULT_NAMES = {
-    "instagram_ad": "인스타그램 광고",
-    "youtube_ad": "유튜브 광고",
-    "influencer": "인플루언서 협업",
-    "reserve": "예비 예산",
-}
-
-
-def name_key(name: str) -> str:
-    return "".join(normalize("NFKC", name).casefold().split())
+MAX_ROWS = 5000
 
 
 class Input(BaseModel):
@@ -29,61 +18,63 @@ class Money(Input):
     currency: Literal["KRW"] = "KRW"
 
 
+class Period(Input):
+    year: int = Field(ge=2020, le=2100)
+
+
 class Allocation(Input):
-    code: Literal["instagram_ad", "youtube_ad", "influencer", "reserve", "custom"]
-    name: str = Field(min_length=1, max_length=60)
+    row_id: str | None = None
+    kind: Literal["channel", "means"]
+    key: str = Field(min_length=1, max_length=60, pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    label: str = Field(min_length=1, max_length=60)
     amount: Money
     carryover_allowed: bool = False
     transfer_allowed: bool = False
+    is_reserve: bool = False
 
-    @field_validator("name")
+    @field_validator("label")
     @classmethod
-    def valid_name(cls, value: str) -> str:
+    def clean_label(cls, value: str) -> str:
         value = value.strip()
-        key = name_key(value)
-        if not key or key.startswith(("=", "+", "-", "@")) or not value.isprintable():
-            raise ValueError("항목 이름을 확인해 주세요.")
-        return value
-
-    @model_validator(mode="after")
-    def fixed_name(self):
-        if self.code != "custom" and DEFAULT_NAMES[self.code] != self.name:
-            raise ValueError("기본 항목의 이름은 변경할 수 없어요.")
-        return self
+        if not value or value.startswith(("=", "+", "-", "@")) or not value.isprintable():
+            raise ValueError("배분 항목 이름을 확인해 주세요.")
+        return normalize("NFKC", value)
 
 
 class Plan(Input):
+    period: Period
     marketing_budget: Money
-    rows: list[Allocation] = Field(min_length=4, max_length=MAX_ROWS)
+    rows: list[Allocation] | None = Field(default=None, max_length=MAX_ROWS)
 
     @model_validator(mode="after")
-    def check_rows(self):
-        if not DEFAULT_NAMES.keys() <= {r.code for r in self.rows}:
-            raise ValueError("기본 배분 항목 4개가 필요해요.")
-        if len({name_key(r.name) for r in self.rows}) != len(self.rows):
-            raise ValueError("같은 배분 항목이 두 번 들어갔어요.")
-        if self.allocated > self.marketing_budget.amount:
-            raise ValueError("배분 합계가 마케팅 예산을 초과했어요.")
+    def unique_keys(self):
+        keys = [(row.kind, row.key) for row in self.rows or []]
+        if len(set(keys)) != len(keys):
+            raise ValueError("같은 종류의 배분 키가 중복됐어요.")
+        if len({row.row_id for row in self.rows or [] if row.row_id}) != len([row for row in self.rows or [] if row.row_id]):
+            raise ValueError("배분 행 ID가 중복됐어요.")
         return self
 
-    @property
-    def allocated(self):
-        return sum(row.amount.amount for row in self.rows)
 
-
-class Snapshot(BaseModel):
-    year: int
-    configured: bool
+class Budget(BaseModel):
     version: int
     as_of: datetime | None
+    period: Period
     marketing_budget: Money | None
-    allocated: Money | None
-    unallocated: Money | None
+    allocated_total: Money
+    remaining: Money
     rows: list[Allocation]
+    updated_by: str | None = None
+    notice_line: str | None = None
+    all_allocated: bool
 
 
-class Preview(BaseModel):
-    version: int
-    rows: list[Allocation]
-    errors: list[str]
-    changes: list[str]
+class Preview(Input):
+    preview: Budget
+    diff: list[dict]
+    errors: list[dict]
+    rule_check: dict
+
+
+def now_year() -> int:
+    return datetime.now(timezone(timedelta(hours=9))).year

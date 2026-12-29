@@ -2,6 +2,6 @@
 
 Owner: 박서윤 · WBS F-038 · issue #56
 
-This first pass provides the annual marketing-budget screen, editable allocation rows, validation/remaining-budget summaries, and CSV template/preview flow. The view calls the feature API client; it does not decide server business rules or access the database.
+This feature follows the shared 2026-12-29 API contract. It reads and saves the current-year budget at `/api/v1/admin/budget`, separates allocation rows by channel or means, and previews CSV uploads at `/api/v1/admin/budget/import` before the user saves the reviewed values.
 
-The current interface uses the shared design tokens and components. Confirm the final route and API mounting with the shared application before merging. Campaign-level budget linkage, actual spend, and enforcement are outside this feature's current scope.
+An unset marketing budget is represented as `null`, while a saved zero remains `0 KRW`. The page uses the shared design components. The enclosing admin app still needs its route/build wiring from the admin app owner.
