@@ -9,7 +9,7 @@ from uuid import uuid4
 import httpx
 import pytest
 from fastapi import FastAPI
-from sqlalchemy import Column, MetaData, Table, Text, Integer
+from sqlalchemy import Column, MetaData, Table, Text, Integer, create_engine
 from sqlalchemy.orm import Session
 
 from app.domains.planning.performance.controllers import router_for
@@ -212,6 +212,79 @@ async def test_csv_preview_zero(client, service, payload):
     assert response.json()["period_actual"] == {"before": 30, "after": 0}
     assert response.json()["can_reflect"] is True
     service.db.commit.assert_not_called()
+
+
+@pytest.mark.parametrize("label", ["신청", "상담 접수", "lead"])
+async def test_lead_new_template_and_compatible_input(client, service, campaign, payload, label):
+    campaign.goal_metric = "lead"
+    lookup = service.db.execute.return_value
+    service.db.execute.side_effect = [lookup, lookup, [], lookup, [], Mock(scalar_one=lambda: 301),
+                                      Mock(), Mock()]
+    template = await client.get(BASE + "/template", params={
+        "campaign_id": payload["campaign_id"], "week": WEEK,
+    })
+    assert template.status_code == 200
+    text = template.content.decode("utf-8-sig")
+    assert list(csv.reader(StringIO(text)))[1][3] == "신청"
+    data = text.replace(",신청,", f",{label},7")
+    service.read_checked_file.return_value = CheckedFile("실적.csv", data.encode())
+    payload["input"] = {"kind": "csv", "file_id": "test_file"}
+    preview = await client.post(PREVIEW, json=payload)
+    assert preview.json()["period_actual"] == {"before": None, "after": 7}
+    payload["base_revision"] = preview.json()["base_revision"]
+    saved = await client.post(SAVE, json=payload, headers={"Idempotency-Key": str(uuid4())})
+    assert saved.status_code == 201
+    service.db.commit.assert_called_once()
+
+
+@pytest.mark.parametrize("label", ["상담 접수", "신청", "도달", "reach"])
+async def test_csv_labels_cannot_override_campaign_goal(client, service, payload, label):
+    service.db.execute.side_effect = [service.db.execute.return_value, []]
+    csv_data = f'period,campaign,channel,metric,actual\n{WEEK},"선케어, 기획전",{CHANNEL},{label},8\n'
+    service.read_checked_file.return_value = CheckedFile("실적.csv", csv_data.encode())
+    payload["input"] = {"kind": "csv", "file_id": "test_file"}
+    response = await client.post(PREVIEW, json=payload)
+    assert response.json()["errors"] == [{"line": 2, "field": "metric", "reason": "metric_mismatch"}]
+    service.db.commit.assert_not_called()
+
+
+async def test_reach_is_blocked_before_template_file_read_or_write(client, service, campaign, payload):
+    campaign.goal_metric = "reach"
+    download = await client.get(BASE + "/template", params={
+        "campaign_id": payload["campaign_id"], "week": WEEK,
+    })
+    manual = await client.post(PREVIEW, json=payload)
+    payload.update(input={"kind": "csv", "file_id": "test_file"}, base_revision="test")
+    upload = await client.post(SAVE, json=payload, headers={"Idempotency-Key": str(uuid4())})
+    for response in (download, manual, upload):
+        assert_problem(response, 422, "rule_blocked", "unsupported_goal_metric")
+    service.read_checked_file.assert_not_called()
+    service.db.commit.assert_not_called()
+    assert all(call.args[0].is_select for call in service.db.execute.call_args_list)
+
+
+async def test_history_skips_reach_before_pagination(service):
+    # Execute the history query against a minimal SQLite view of the shared DB.
+    engine = create_engine("sqlite://", execution_options={"schema_translate_map": {"moa": None}})
+    with engine.begin() as db:
+        service.db = db
+        service.campaigns.create(db)
+        service.memberships.create(db)
+        db.execute(service.campaigns.insert().values(tenant_id=11, id=101, name="선케어"))
+        db.exec_driver_sql(
+            "CREATE TABLE actual_reflections (id INTEGER, tenant_id INTEGER, campaign_id INTEGER,"
+            "metric TEXT, iso_week TEXT, kind TEXT, file_name TEXT, created_by INTEGER,"
+            "created_at DATETIME, total_before NUMERIC, total_after NUMERIC, channels JSON)"
+        )
+        db.exec_driver_sql(
+            "INSERT INTO actual_reflections (id, tenant_id, campaign_id, metric, created_at) VALUES "
+            "(301, 11, 101, 'lead', '2026-05-21 12:00:00'), "
+            "(302, 11, 101, 'reach', '2026-05-22 12:00:00')"
+        )
+        page = service.reflections("test_campaign", 1, None)
+        assert [r["reflection_id"] for r in page["items"]] == ["test_reflection"]
+        assert page["next_cursor"] is None
+    engine.dispose()
 
 
 async def test_history_pagination_and_empty_page(client, service, campaign):

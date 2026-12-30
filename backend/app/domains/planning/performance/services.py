@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from .actuals import Projection, check_week, week_key
 from .csv_io import template, validate
-from .schemas import ActualError, CheckedFile, Csv, ReflectRequest
+from .schemas import METRICS, ActualError, CheckedFile, Csv, ReflectRequest
 
 KST = timezone(timedelta(hours=9))
 
@@ -135,7 +135,7 @@ class ActualService:
             if written is None:
                 raise ActualError(409, "version_conflict", "source_conflict")
         self.db.execute(update(self.actuals).where(
-            self._scope(campaign.id), a.agg_status != status,
+            self._scope(campaign.id), a.metric != "reach", a.agg_status != status,
         ).values(agg_status=status, updated_at=now))
         self.audit(self.db, self.tenant, self.actor, campaign.id, reflection)
         return {
@@ -158,7 +158,7 @@ class ActualService:
             h.iso_week.label("week"), h.kind, h.file_name,
             m.display_name.label("created_by_name"), h.created_at,
             h.total_before, h.total_after, h.channels,
-        ).select_from(source).where(h.tenant_id == self.tenant)
+        ).select_from(source).where(h.tenant_id == self.tenant, h.metric.in_(METRICS))
         if campaign_id is not None:
             query = query.where(h.campaign_id == self._resolve("campaigns", campaign_id))
         if cursor:

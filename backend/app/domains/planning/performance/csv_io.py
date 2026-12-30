@@ -3,11 +3,9 @@ import csv
 from dataclasses import dataclass, field
 from io import StringIO
 
-from .schemas import ActualError, Manual
+from .schemas import METRICS, ActualError, Manual
 
 HEADER = ["period", "campaign", "channel", "metric", "actual"]
-METRICS = {"visit": "방문", "lead": "상담 접수", "purchase": "구매",
-           "reach": "도달", "interview": "인터뷰 완료"}
 PERF_ACTUAL_MAX = 999_999_999
 PERF_CHECK_ERROR_LINES = 4
 PERF_ACTUALS_CSV_MAX_BYTES = 1024 * 1024
@@ -48,6 +46,9 @@ def _rows(content, campaign, week, result):
             result.reject(1, "header", "column_count")
             return
         channels = {_cell(name): name for name in campaign.channels}
+        labels = {campaign.goal_metric, METRICS[campaign.goal_metric]}
+        if campaign.goal_metric == "lead":
+            labels.add("상담 접수")
         for row in reader:
             line = reader.line_num
             if len(row) != len(HEADER):
@@ -58,7 +59,7 @@ def _rows(content, campaign, week, result):
                 result.reject(line, "period", "week_mismatch")
             elif name not in (campaign.name, _cell(campaign.name)):
                 result.reject(line, "campaign", "campaign_mismatch")
-            elif metric not in (campaign.goal_metric, METRICS[campaign.goal_metric]):
+            elif metric not in labels:
                 result.reject(line, "metric", "metric_mismatch")
             else:
                 yield line, channels.get(channel, channel), actual.strip()

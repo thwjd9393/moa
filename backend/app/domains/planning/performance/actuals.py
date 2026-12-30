@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 import re
 
-from .schemas import ActualError
+from .schemas import METRICS, ActualError
 
 WEEK = timedelta(days=7)
 
@@ -31,6 +31,8 @@ def week_start(key):
 def check_week(campaign, key):
     if not campaign.goal_metric:
         raise ActualError(422, "rule_blocked", "no_goal_metric")
+    if campaign.goal_metric not in METRICS:
+        raise ActualError(422, "rule_blocked", "unsupported_goal_metric")
     start = week_start(key)
     if not monday(campaign.start_date) <= start <= campaign.end_date:
         raise ActualError(422, "validation_failed", "week_mismatch")

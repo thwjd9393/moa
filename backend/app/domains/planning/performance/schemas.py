@@ -5,6 +5,10 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 
+# Campaign storage can also contain legacy goals outside this performance MVP.
+METRICS = {"visit": "방문", "lead": "신청", "purchase": "구매", "interview": "인터뷰 완료"}
+
+
 # Prefixes are validated by the resource-specific public-ID resolver.
 PublicId = Annotated[str, Field(min_length=1, max_length=128, pattern=r"^\S+$")]
 

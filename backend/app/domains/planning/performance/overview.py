@@ -4,9 +4,8 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
-from .actuals import Projection, week_key, week_start
-from .csv_io import METRICS
-from .schemas import ActualError
+from .actuals import Projection, monday, week_key, week_start
+from .schemas import METRICS, ActualError
 
 
 def _window(period, today):
@@ -30,28 +29,42 @@ def _goal_state(campaign, total, ended, final):
     return "short" if final else "to_go"
 
 
-def _period_total(projection, rows, period, start, end, channel):
-    # C-100 is provisional. For the rolling window use dated values when
-    # available for this week/channel. Do not count its weekly total again.
-    daily = defaultdict(int)
-    if period == "last_30d":
-        for row in rows:
-            if row.granularity == "day" and start <= row.period_date <= end:
-                daily[row.iso_week, row.channel] += int(row.value)
+def _period_total(campaign, projection, rows, period, start, end, channel):
+    # A weekly actual covers the campaign's active days through the KST cutoff.
+    # A week crossing the left boundary cannot be split without dated rows.
+    start, end = max(start, campaign.start_date), min(end, campaign.end_date)
+    channels = [channel] if channel is not None else campaign.channels
+    daily = defaultdict(dict)
+    for row in rows:
+        if row.granularity == "day" and start <= row.period_date <= end:
+            daily[row.iso_week, row.channel][row.period_date] = int(row.value)
 
-    first, last = week_key(start), week_key(end)
-    values, bases = [], set()
-    for key, value in projection.cells.items():
-        week, name = key
-        if not first <= week <= last or (channel is not None and channel != name):
-            continue
-        if key in daily:
-            values.append(daily[key])
-            bases.add("day")
-        elif key in projection.weekly or period != "last_30d":
-            values.append(value)
-            bases.add("week" if key in projection.weekly else "day")
-    return (sum(values) if values else None), sorted(bases)
+    total, covered, bases = 0, 0, set()
+    first_week = monday(start)
+    for offset in range(0, (end - first_week).days + 1, 7):
+        first = first_week + timedelta(days=offset)
+        whole_week = max(first, campaign.start_date) >= start
+        last = min(first + timedelta(days=6), end)
+        days = (last - max(first, start)).days + 1
+        week = week_key(first)
+        for name in channels:
+            key = week, name
+            dates = daily.get(key, {})
+            # Prefer complete daily data for rolling totals. A single daily
+            # record must not displace an otherwise usable full weekly total.
+            if (key in projection.weekly and whole_week
+                    and (period != "last_30d" or len(dates) < days)):
+                total += projection.cells[key]
+                covered += days
+                bases.add("week")
+            elif dates:
+                total += sum(dates.values())
+                covered += len(dates)
+                bases.add("day")
+    if not covered:
+        return None, [], "not_collected"
+    expected = ((end - start).days + 1) * len(channels)
+    return total, sorted(bases), "complete" if covered == expected else "partial"
 
 
 def _campaign_row(campaign, rows, today, period, start, end, channel):
@@ -65,7 +78,9 @@ def _campaign_row(campaign, rows, today, period, start, end, channel):
     ]
     projection = Projection.from_rows(relevant)
     total = sum(projection.cells.values()) if projection.cells else None
-    selected, bases = _period_total(projection, relevant, period, start, end, channel)
+    selected, bases, coverage = _period_total(
+        campaign, projection, relevant, period, start, end, channel,
+    )
     ended = today > campaign.end_date
     # Reading must not promote provisional data ahead of the finalization job.
     final = (ended and bool(relevant) and all(r.agg_status == "final" for r in relevant)
@@ -75,7 +90,8 @@ def _campaign_row(campaign, rows, today, period, start, end, channel):
         "start_date": campaign.start_date, "end_date": campaign.end_date,
         "status": "ended" if ended else "in_progress",
         "goal_metric": campaign.goal_metric, "goal_value": campaign.goal_value,
-        "period_actual": selected, "period_sources": bases, "basis_date": cutoff,
+        "period_actual": selected, "period_sources": bases, "period_coverage": coverage,
+        "basis_date": cutoff,
         "cumulative": total,
         "achievement": total / campaign.goal_value if total is not None and campaign.goal_value else None,
         "goal_state": _goal_state(campaign, total, ended, final),
@@ -90,14 +106,13 @@ def _chips(rows):
         if not group:
             continue
         values = [r["period_actual"] for r in group if r["period_actual"] is not None]
-        # The same person may be reached by several campaigns.
-        if metric == "reach" and len(group) > 1:
-            state = "separate"
-        else:
-            state = "ok" if values else "not_collected"
+        coverage = "complete" if values else "not_collected"
+        if values and any(r["period_coverage"] != "complete" for r in group):
+            coverage = "partial"
         chips.append({
             "metric": metric, "campaign_count": len(group), "collected_count": len(values),
-            "value": sum(values) if state == "ok" else None, "state": state,
+            "value": sum(values) if values else None, "state": "ok" if values else "not_collected",
+            "period_coverage": coverage,
         })
     return chips
 
@@ -115,7 +130,8 @@ def read_overview(db, campaigns, actuals, tenant, *, today_kst, period="last_30d
         return {"campaigns": [], "goal_chips": [], "ended_line": None, "empty_reason": "no_campaign"}
     query = select(
         c.id, c.name, c.start_date, c.end_date, c.goal_metric, c.goal_value, c.channels,
-    ).where(c.tenant_id == tenant, c.start_date <= end, c.end_date >= start)
+    ).where(c.tenant_id == tenant, c.start_date <= end, c.end_date >= start,
+            c.goal_metric.is_(None) | c.goal_metric.in_(METRICS))
     candidates = list(db.execute(query))
     selected = []
     for campaign in candidates:

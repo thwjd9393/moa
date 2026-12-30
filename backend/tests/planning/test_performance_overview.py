@@ -1,5 +1,5 @@
 """Exercise the read queries against an isolated, minimal SQLite fixture."""
-from datetime import date
+from datetime import date, timedelta
 from itertools import count
 
 import pytest
@@ -128,13 +128,21 @@ def test_unset_goal_and_shortfall(store):
     assert read()["ended_line"] == {"final_count": 1, "achieved_count": 0}
 
 
-def test_multi_campaign_reach_is_not_additive(store):
+def test_reach_excluded_from_overview_summary_and_filters(store):
     campaign, record, read = store
     for n in (200, 300):
-        record(campaign(goal_metric="reach"), n, metric="reach")
-    chip, = read()["goal_chips"]
-    assert chip == {"metric": "reach", "state": "separate", "value": None,
-                    "campaign_count": 2, "collected_count": 2}
+        record(campaign(goal_metric="reach", start_date=date(2026, 5, 25)), n, metric="reach")
+    assert read() == {"campaigns": [], "goal_chips": [], "ended_line": None,
+                      "empty_reason": "no_campaign"}
+    with pytest.raises(ActualError, match="goal"):
+        read(goal="reach")
+    cid = campaign(goal_metric="lead", start_date=date(2026, 5, 25))
+    record(cid, 4, metric="lead")
+    result = read()
+    assert [r["campaign_id"] for r in result["campaigns"]] == [cid]
+    chip, = result["goal_chips"]
+    assert chip["metric"] == "lead" and chip["value"] == 4
+    assert result["ended_line"]["final_count"] == 1
 
 
 def test_rolling_window_does_not_double_count_or_invent_days(store):
@@ -149,7 +157,85 @@ def test_rolling_window_does_not_double_count_or_invent_days(store):
     row, = read()["campaigns"]
     assert row["period_actual"] == 7 + 18 + 9
     assert row["period_sources"] == ["day", "week"]
+    assert row["period_coverage"] == "partial"
     assert row["cumulative"] == 12 + 18 + 9
+
+
+def test_boundary_week_only_is_unknown_and_does_not_change_cumulative(store):
+    campaign, record, read = store
+    # June 3 inclusive starts on Tuesday May 5. W19 includes Monday May 4.
+    cid = campaign(start_date=date(2026, 5, 4), end_date=date(2026, 5, 10))
+    record(cid, 70, "2026-W19")
+    record(cid, 20, "2026-W19", granularity="day", period_date=date(2026, 5, 4))
+    row, = read()["campaigns"]
+    assert row["period_actual"] is None and row["period_sources"] == []
+    assert row["period_coverage"] == "not_collected"
+    assert row["cumulative"] == 70
+    assert read(period="2026-W19")["campaigns"][0]["period_actual"] == 70
+    # Moving the cutoff one day earlier includes Monday and the full weekly value.
+    before, = read(today=date(2026, 6, 2))["campaigns"]
+    assert before["period_actual"] == 70 and before["period_coverage"] == "complete"
+
+
+def test_boundary_days_and_channel_coverage_distinguish_zero_from_missing(store):
+    campaign, record, read = store
+    cid = campaign(start_date=date(2026, 5, 1), end_date=date(2026, 5, 10),
+                   channels=[SOCIAL, SEARCH])
+    for channel in [SOCIAL, SEARCH]:
+        record(cid, 70, "2026-W19", channel=channel)
+    for day in range(5, 11):
+        record(cid, 0, "2026-W19", granularity="day", period_date=date(2026, 5, day))
+    result = read()
+    row, = result["campaigns"]
+    assert row["period_actual"] == 0 and row["period_coverage"] == "partial"
+    assert result["goal_chips"][0]["period_coverage"] == "partial"
+    assert read(channel=SOCIAL)["campaigns"][0]["period_coverage"] == "complete"
+    assert read(channel=SEARCH)["campaigns"][0]["period_actual"] is None
+
+
+def test_full_week_fallback_and_daily_precedence_are_per_channel(store):
+    campaign, record, read = store
+    cid = campaign(start_date=date(2026, 5, 25), channels=[SOCIAL, SEARCH])
+    record(cid, 70)
+    record(cid, 80, channel=SEARCH)
+    record(cid, 4, granularity="day", period_date=date(2026, 5, 25))
+    for day in range(25, 32):
+        record(cid, 5, granularity="day", period_date=date(2026, 5, day), channel=SEARCH)
+    row, = read()["campaigns"]
+    assert row["period_actual"] == 70 + 7 * 5
+    assert row["period_sources"] == ["day", "week"]
+    assert row["period_coverage"] == "complete" and row["cumulative"] == 150
+    assert read(period="2026-W22")["campaigns"][0]["period_actual"] == 150
+
+
+def test_short_campaign_inside_boundary_week_can_use_its_full_weekly_actual(store):
+    campaign, record, read = store
+    cid = campaign(start_date=date(2026, 5, 6), end_date=date(2026, 5, 8))
+    record(cid, 10, "2026-W19")
+    row, = read()["campaigns"]
+    assert row["period_actual"] == 10 and row["period_coverage"] == "complete"
+
+
+def test_mixed_campaign_card_is_marked_partial_when_a_campaign_has_no_data(store):
+    campaign, record, read = store
+    record(campaign(start_date=date(2026, 5, 25)), 4)
+    campaign()
+    chip, = read()["goal_chips"]
+    assert chip["period_coverage"] == "partial" and chip["value"] == 4
+    assert chip["collected_count"] == 1 and chip["campaign_count"] == 2
+
+
+def test_last_30_calendar_days_across_iso_years_excludes_future(store):
+    campaign, record, read = store
+    today = date(2027, 1, 5)
+    cid = campaign(start_date=today - timedelta(days=40), end_date=today + timedelta(days=10))
+    for offset in range(-1, 31):
+        day = today - timedelta(days=offset)
+        record(cid, 1 if 0 <= offset < 30 else 500, day.strftime("%G-W%V"),
+               granularity="day", period_date=day)
+    row, = read(today=today)["campaigns"]
+    assert row["period_actual"] == 30 and row["period_coverage"] == "complete"
+    assert row["cumulative"] == 530
 
 
 def test_empty_reasons_and_invalid_week(store):
