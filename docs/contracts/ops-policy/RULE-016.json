@@ -1,0 +1,240 @@
+{
+  "rule_id": "RULE-016",
+  "version": 1,
+  "rows": [
+    {
+      "row_id": "016-1",
+      "when": {
+        "===": [
+          {
+            "var": "scope"
+          },
+          "no"
+        ]
+      },
+      "result": "pass",
+      "outputs": {
+        "action": "skip"
+      },
+      "reason_line": "적용 범위 밖"
+    },
+    {
+      "row_id": "016-2",
+      "when": {
+        "or": [
+          {
+            "!": [
+              {
+                "===": [
+                  {
+                    "var": "scope"
+                  },
+                  "yes"
+                ]
+              }
+            ]
+          },
+          {
+            "!": [
+              {
+                "in": [
+                  {
+                    "var": "finding"
+                  },
+                  [
+                    "clear",
+                    "suspected",
+                    "confirmed"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "result": "warn",
+      "outputs": {
+        "action": "review"
+      },
+      "reason_line": "분류 또는 판정 자료 확인 필요"
+    },
+    {
+      "row_id": "016-3",
+      "when": {
+        "===": [
+          {
+            "var": "finding"
+          },
+          "clear"
+        ]
+      },
+      "result": "pass",
+      "outputs": {
+        "action": "continue"
+      },
+      "reason_line": "해당 위반 징후 없음"
+    },
+    {
+      "row_id": "016-4",
+      "when": {
+        "and": [
+          {
+            "===": [
+              {
+                "var": "finding"
+              },
+              "confirmed"
+            ]
+          },
+          {
+            "===": [
+              {
+                "var": "evidence"
+              },
+              "verified"
+            ]
+          },
+          {
+            "!!": [
+              {
+                "var": "citation"
+              }
+            ]
+          }
+        ]
+      },
+      "result": "block",
+      "outputs": {
+        "action": "stop"
+      },
+      "reason_line": "적용 조항과 위반 근거 확인"
+    },
+    {
+      "row_id": "016-5",
+      "when": true,
+      "result": "warn",
+      "outputs": {
+        "action": "review"
+      },
+      "reason_line": "근거 또는 표현 맥락 확인 필요"
+    }
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "scope": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no",
+          "unknown"
+        ]
+      },
+      "finding": {
+        "type": "string",
+        "enum": [
+          "clear",
+          "suspected",
+          "confirmed"
+        ]
+      },
+      "evidence": {
+        "type": "string",
+        "enum": [
+          "verified",
+          "missing",
+          "conflict"
+        ]
+      },
+      "citation": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "scope",
+      "finding",
+      "evidence",
+      "citation"
+    ]
+  },
+  "test_cases": [
+    {
+      "input": {
+        "scope": "yes",
+        "finding": "confirmed",
+        "evidence": "verified",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "block"
+    },
+    {
+      "input": {
+        "scope": "no",
+        "finding": "confirmed",
+        "evidence": "verified",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "pass"
+    },
+    {
+      "input": {
+        "scope": "unknown",
+        "finding": "confirmed",
+        "evidence": "verified",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "warn"
+    },
+    {
+      "input": {
+        "scope": "yes",
+        "finding": "suspected",
+        "evidence": "verified",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "warn"
+    },
+    {
+      "input": {
+        "scope": "yes",
+        "finding": "confirmed",
+        "evidence": "missing",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "warn"
+    },
+    {
+      "input": {
+        "scope": "yes",
+        "finding": "confirmed",
+        "evidence": "verified",
+        "citation": ""
+      },
+      "expected": "warn"
+    },
+    {
+      "input": {
+        "scope": "yes",
+        "finding": "clear",
+        "evidence": "verified",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "pass"
+    },
+    {
+      "input": {
+        "scope": "yes",
+        "finding": "confirmed",
+        "evidence": "conflict",
+        "citation": "화장품법 제13조 제1항 제1호"
+      },
+      "expected": "warn"
+    },
+    {
+      "input": {},
+      "expected": "warn"
+    }
+  ],
+  "as_of": "2026-12-30",
+  "source_path": "RULE-016.json"
+}
