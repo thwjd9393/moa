@@ -1,19 +1,19 @@
-"""F-038 tables matching the shared 2026-12-29 DB design."""
+"""F-038 tables matching the shared 2026-12-30 DB design."""
 from sqlalchemy import (
     BigInteger, Boolean, CheckConstraint, Column, DateTime, ForeignKey,
-    ForeignKeyConstraint, Index, MetaData, SmallInteger, String, Table,
-    Text, UniqueConstraint, Uuid, func, text,
+    ForeignKeyConstraint, Identity, Index, Integer, MetaData, SmallInteger,
+    String, Table, Text, UniqueConstraint, func, text,
 )
 
 
 def define_tables(metadata: MetaData):
     budgets = Table(
         "budgets", metadata,
-        Column("tenant_id", Uuid, ForeignKey("moa.tenants.id"), primary_key=True,
+        Column("tenant_id", Integer, ForeignKey("moa.tenants.id"), primary_key=True,
                server_default=text("moa.current_tenant_id()")),
         Column("year", SmallInteger, nullable=False),
         Column("marketing_budget_krw", BigInteger),
-        Column("updated_by", Uuid, ForeignKey("moa.users.id")),
+        Column("updated_by", Integer, ForeignKey("moa.users.id")),
         Column("version", SmallInteger, nullable=False, server_default="0"),
         Column("updated_at", DateTime(timezone=True), nullable=False,
                server_default=func.now(), onupdate=func.now()),
@@ -24,9 +24,9 @@ def define_tables(metadata: MetaData):
     )
     rows = Table(
         "budget_rows", metadata,
-        Column("tenant_id", Uuid, primary_key=True,
+        Column("tenant_id", Integer, primary_key=True,
                server_default=text("moa.current_tenant_id()")),
-        Column("id", Uuid, primary_key=True),
+        Column("id", Integer, Identity(), primary_key=True),
         Column("kind", Text, nullable=False),
         Column("key", String(60), nullable=False),
         Column("label", String(60), nullable=False),
