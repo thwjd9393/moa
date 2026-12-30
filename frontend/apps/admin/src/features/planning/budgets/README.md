@@ -1,9 +1,7 @@
-# frontend/apps/admin/src/features/planning/budgets
+# Budget feature
 
-**담당: 박서윤**
+Owner: 박서윤 · WBS F-038 · issue #56
 
-역할: budgets View 작성 예정 위치
+This feature follows the shared 2026-12-29 API contract. It reads and saves the current-year budget at `/api/v1/admin/budget`, separates allocation rows by channel or means, and previews CSV uploads at `/api/v1/admin/budget/import` before the user saves the reviewed values.
 
-입력·표시·API 요청만 담당. 업무 판정·DB·비밀값은 서버에 둡니다. 최신 담당은 WBS v1.2 기능별 배정을 기준으로 합니다.
-
-현재는 폴더 설명/설정 준비 단계입니다. 화면·업무 기능·실제 Agent·로그인/RLS를 구현한 상태가 아닙니다.
+An unset marketing budget is represented as `null`, while a saved zero remains `0 KRW`. The page uses the shared design components. The enclosing admin app still needs its route/build wiring from the admin app owner.
