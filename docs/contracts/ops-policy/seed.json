@@ -1,0 +1,808 @@
+{
+  "legal_policies": [
+    {
+      "id": 90001,
+      "title": "거짓·과장",
+      "law_name": "표시·광고의 공정화에 관한 법률",
+      "law_article": "제3조 제1항 제1호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-011"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90002,
+      "title": "기만",
+      "law_name": "표시·광고의 공정화에 관한 법률",
+      "law_article": "제3조 제1항 제2호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-011"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90003,
+      "title": "부당 비교",
+      "law_name": "표시·광고의 공정화에 관한 법률",
+      "law_article": "제3조 제1항 제3호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-011"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90004,
+      "title": "비방",
+      "law_name": "표시·광고의 공정화에 관한 법률",
+      "law_article": "제3조 제1항 제4호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-011"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90005,
+      "title": "실증",
+      "law_name": "표시·광고의 공정화에 관한 법률",
+      "law_article": "제5조",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [],
+      "current_version": 1
+    },
+    {
+      "id": 90006,
+      "title": "의약품 오인",
+      "law_name": "화장품법",
+      "law_article": "제13조 제1항 제1호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-013"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90007,
+      "title": "기능성 오인",
+      "law_name": "화장품법",
+      "law_article": "제13조 제1항 제2호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-013"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90008,
+      "title": "성분·인증 실증",
+      "law_name": "화장품법",
+      "law_article": "제14조",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [],
+      "current_version": 1
+    },
+    {
+      "id": 90009,
+      "title": "전문가 추천",
+      "law_name": "화장품법 시행규칙",
+      "law_article": "제22조 별표 5",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [],
+      "current_version": 1
+    },
+    {
+      "id": 90010,
+      "title": "경제적 관계 공개",
+      "law_name": "추천·보증 등에 관한 표시·광고 심사지침",
+      "law_article": "경제적 이해관계 공개",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-015"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90011,
+      "title": "추천 진실성",
+      "law_name": "추천·보증 등에 관한 표시·광고 심사지침",
+      "law_article": "추천·보증의 진실성",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-015"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90012,
+      "title": "가상 전문가 오인",
+      "law_name": "화장품법",
+      "law_article": "제13조 제1항 제4호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-013"
+      ],
+      "current_version": 1
+    },
+    {
+      "id": 90013,
+      "title": "허구 후기",
+      "law_name": "표시·광고의 공정화에 관한 법률",
+      "law_article": "제3조 제1항 제2호",
+      "status": "inactive",
+      "rule_ids": [
+        "RULE-016"
+      ],
+      "lr_ids": [
+        "LR-011"
+      ],
+      "current_version": 1
+    }
+  ],
+  "legal_policy_versions": [
+    {
+      "legal_policy_id": 90001,
+      "version": 1,
+      "values": {
+        "statement": "거짓·과장 검토 · 가격·효능 주장과 실제 자료 대조. 거짓이며 오인·공정거래 저해 우려 확인 시 차단. 숫자만 있으면 확인",
+        "expressions": [
+          "완벽 보장"
+        ],
+        "citation": "표시·광고의 공정화에 관한 법률 제3조 제1항 제1호",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "표시광고법 §3",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026818991",
+      "note": "LEGAL-COM-001 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90002,
+      "version": 1,
+      "values": {
+        "statement": "기만 검토 · 할인 기간·실판매가·재고 추이·필수 조건 누락 확인. 재고 개수 하나로 허위 희소성 단정 금지",
+        "expressions": [
+          "오늘만",
+          "품절 임박"
+        ],
+        "citation": "표시·광고의 공정화에 관한 법률 제3조 제1항 제2호",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "표시광고법 §3",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026818991",
+      "note": "LEGAL-COM-002 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90003,
+      "version": 1,
+      "values": {
+        "statement": "부당 비교 검토 · 비교는 동일 조건·표본·기간 확인. 비방은 사실 근거와 불리한 사실만 강조했는지 별도 검토",
+        "expressions": [
+          "타사 대비"
+        ],
+        "citation": "표시·광고의 공정화에 관한 법률 제3조 제1항 제3호",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "표시광고법 §3",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026818991",
+      "note": "LEGAL-COM-003 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90004,
+      "version": 1,
+      "values": {
+        "statement": "비방 검토 · 비교는 동일 조건·표본·기간 확인. 비방은 사실 근거와 불리한 사실만 강조했는지 별도 검토",
+        "expressions": [
+          "경쟁사보다 못한"
+        ],
+        "citation": "표시·광고의 공정화에 관한 법률 제3조 제1항 제4호",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "표시광고법 §3",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026818991",
+      "note": "LEGAL-COM-003 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90005,
+      "version": 1,
+      "values": {
+        "statement": "실증 검토 · 정규식으로 후보 추출 후 조사 모집단·시점·범위·원자료 대조. 근거 부재와 허위 입증을 구분. 같은 주장 COM-001과 한 건 처리",
+        "expressions": [
+          "100%",
+          "1위",
+          "최초"
+        ],
+        "citation": "표시·광고의 공정화에 관한 법률 제5조",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "표시광고법 §5",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033917247",
+      "note": "LEGAL-COM-004 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90006,
+      "version": 1,
+      "values": {
+        "statement": "의약품 오인 검토 · 화장품이 질환을 완치한다는 직접 광고 차단. 부정·질문·시험 사실은 문맥 확인",
+        "expressions": [
+          "완치",
+          "질병 치료"
+        ],
+        "citation": "화장품법 제13조 제1항 제1호",
+        "scope": {
+          "industries": [
+            "cosmetics"
+          ],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": [
+            "cosmetics"
+          ]
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": "2026-11-27",
+      "source_label": "화장품법 §13 · 2026-11-27 시행본",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1028760253",
+      "note": "LEGAL-COS-001 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90007,
+      "version": 1,
+      "values": {
+        "statement": "기능성 오인 검토 · 상품별 심사·보고 내용과 효능 대조. 미등록 확인과 DB 미수집 분리. 후자는 확인",
+        "expressions": [
+          "미백",
+          "주름 개선"
+        ],
+        "citation": "화장품법 제13조 제1항 제2호",
+        "scope": {
+          "industries": [
+            "cosmetics"
+          ],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": [
+            "cosmetics"
+          ]
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": "2026-11-27",
+      "source_label": "화장품법 §13 · 2026-11-27 시행본",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1028760253",
+      "note": "LEGAL-COS-002 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90008,
+      "version": 1,
+      "values": {
+        "statement": "성분·인증 실증 검토 · 전성분·원료 인증 범위·함량·시험 대상 대조. 원료 인증을 완제품 인증으로 확대했는지 확인",
+        "expressions": [
+          "무첨가",
+          "천연",
+          "유기농"
+        ],
+        "citation": "화장품법 제14조",
+        "scope": {
+          "industries": [
+            "cosmetics"
+          ],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": [
+            "cosmetics"
+          ]
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "화장품법 §14",
+      "source_url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1021128537",
+      "note": "LEGAL-COS-003 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90009,
+      "version": 1,
+      "values": {
+        "statement": "전문가 추천 검토 · 추천 장면과 신분·표현·예외 검토. 사실인 추천도 자동 통과 금지. 현행 별표 대조 전 수동",
+        "expressions": [
+          "전문의 추천"
+        ],
+        "citation": "화장품법 시행규칙 제22조 별표 5",
+        "scope": {
+          "industries": [
+            "cosmetics"
+          ],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": [
+            "cosmetics"
+          ]
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "시행규칙 별표 5 · 2025 개정본, 최신 대조 필요",
+      "source_url": "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=154943965&gubun=#page=1",
+      "note": "LEGAL-COS-004 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90010,
+      "version": 1,
+      "values": {
+        "statement": "경제적 관계 공개 검토 · 금전·제품·조건부 수수료, 노출 위치·크기·영상 시점 점검. 형식별 세칙 확인 전 단일 첫 줄 조건 금지",
+        "expressions": [
+          "협찬",
+          "제품 제공",
+          "수수료"
+        ],
+        "citation": "추천·보증 등에 관한 표시·광고 심사지침 경제적 이해관계 공개",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": "2026-06-01",
+      "source_label": "공정위 추천·보증 심사지침 제499호 · 2026-06-01",
+      "source_url": "https://www.law.go.kr/LSW/admRulSc.do?eventGubun=060103&menuId=5&query=%EC%B6%94%EC%B2%9C%E3%86%8D%EB%B3%B4%EC%A6%9D+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%ED%91%9C%EC%8B%9C%E3%86%8D%EA%B4%91%EA%B3%A0+%EC%8B%AC%EC%82%AC%EC%A7%80%EC%B9%A8&subMenuId=45&tabMenuId=183",
+      "note": "LEGAL-INF-001 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90011,
+      "version": 1,
+      "values": {
+        "statement": "추천 진실성 검토 · 원후기·인용 범위·철회 기록 확인. 현재 추천으로 오인시키는 편집은 담당자 검토",
+        "expressions": [
+          "직접 사용"
+        ],
+        "citation": "추천·보증 등에 관한 표시·광고 심사지침 추천·보증의 진실성",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": "2026-06-01",
+      "source_label": "공정위 추천·보증 심사지침 제499호 · 2026-06-01",
+      "source_url": "https://www.law.go.kr/LSW/admRulSc.do?eventGubun=060103&menuId=5&query=%EC%B6%94%EC%B2%9C%E3%86%8D%EB%B3%B4%EC%A6%9D+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%ED%91%9C%EC%8B%9C%E3%86%8D%EA%B4%91%EA%B3%A0+%EC%8B%AC%EC%82%AC%EC%A7%80%EC%B9%A8&subMenuId=45&tabMenuId=183",
+      "note": "LEGAL-INF-002 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90012,
+      "version": 1,
+      "values": {
+        "statement": "가상 전문가 오인 검토 · 화장품 광고에서 실제와 구분 곤란한 AI 합성물과 전문가 추천 등 오인 우려를 모두 확인. 허구 소비자 후기는 기만 여부 별도 검토",
+        "expressions": [
+          "의사 추천"
+        ],
+        "citation": "화장품법 제13조 제1항 제4호",
+        "scope": {
+          "industries": [
+            "cosmetics"
+          ],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": [
+            "cosmetics"
+          ]
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": "2026-11-27",
+      "source_label": "화장품법 §13 · 2026-11-27 시행본",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1028760253",
+      "note": "LEGAL-AI-002 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    },
+    {
+      "legal_policy_id": 90013,
+      "version": 1,
+      "values": {
+        "statement": "허구 후기 검토 · 화장품 광고에서 실제와 구분 곤란한 AI 합성물과 전문가 추천 등 오인 우려를 모두 확인. 허구 소비자 후기는 기만 여부 별도 검토",
+        "expressions": [
+          "실제 고객 후기"
+        ],
+        "citation": "표시·광고의 공정화에 관한 법률 제3조 제1항 제2호",
+        "scope": {
+          "industries": [],
+          "channels": [],
+          "areas": [
+            "content",
+            "ad",
+            "collab",
+            "comment_dm"
+          ],
+          "categories": []
+        }
+      },
+      "on_violation": "block",
+      "as_of": "2026-12-30",
+      "effective_date": null,
+      "source_label": "표시광고법 §3",
+      "source_url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026818991",
+      "note": "LEGAL-AI-002 · 로컬 검토본",
+      "test_run_id": null,
+      "impact_status": "done",
+      "tenants_checked": 0,
+      "tenants_with_held": 0,
+      "held_sentences": 0,
+      "main_items_overridden": 0,
+      "impact_finished_at": null,
+      "created_by_operator_id": null
+    }
+  ],
+  "channel_specs": [
+    {
+      "spec_channel": "naver_smartstore",
+      "sns_channel": null,
+      "current_version": 1
+    },
+    {
+      "spec_channel": "coupang",
+      "sns_channel": null,
+      "current_version": 1
+    },
+    {
+      "spec_channel": "instagram_feed",
+      "sns_channel": null,
+      "current_version": 1
+    }
+  ],
+  "channel_spec_versions": [
+    {
+      "spec_channel": "naver_smartstore",
+      "version": 1,
+      "items": [
+        {
+          "item_id": "naver_smartstore_main",
+          "group": "image_set",
+          "slot": "main",
+          "label": "대표 이미지",
+          "required": true,
+          "value": {
+            "min": 1,
+            "unit": "count"
+          },
+          "as_of": "2026-12-30",
+          "verify_state": "verified",
+          "source_url": "https://apicenter.commerce.naver.com/docs/commerce-api/current/create-product-product"
+        },
+        {
+          "item_id": "naver_smartstore_additional",
+          "group": "image_set",
+          "slot": "additional",
+          "label": "추가 이미지",
+          "required": false,
+          "value": {
+            "max": 9,
+            "unit": "count"
+          },
+          "as_of": "2026-12-30",
+          "verify_state": "verified",
+          "source_url": "https://apicenter.commerce.naver.com/docs/commerce-api/current/create-product-product"
+        }
+      ],
+      "as_of": "2026-12-30",
+      "created_by_operator_id": null
+    },
+    {
+      "spec_channel": "coupang",
+      "version": 1,
+      "items": [
+        {
+          "item_id": "coupang_main",
+          "group": "image_set",
+          "slot": "main",
+          "label": "대표 이미지",
+          "required": true,
+          "value": {
+            "min": 1,
+            "unit": "count"
+          },
+          "as_of": "2026-12-30",
+          "verify_state": "verified",
+          "source_url": "https://marketplace.coupang.com/mba/listing"
+        },
+        {
+          "item_id": "coupang_additional",
+          "group": "image_set",
+          "slot": "additional",
+          "label": "추가 이미지",
+          "required": false,
+          "value": {
+            "max": 9,
+            "unit": "count"
+          },
+          "as_of": "2026-12-30",
+          "verify_state": "verified",
+          "source_url": "https://marketplace.coupang.com/mba/listing"
+        },
+        {
+          "item_id": "coupang_width",
+          "group": "spec",
+          "slot": "width",
+          "label": "대표 이미지 너비",
+          "required": true,
+          "value": {
+            "min": 500,
+            "unit": "px"
+          },
+          "as_of": "2026-12-30",
+          "verify_state": "needs_check",
+          "source_url": "https://marketplace.coupang.com/mba/listing"
+        }
+      ],
+      "as_of": "2026-12-30",
+      "created_by_operator_id": null
+    },
+    {
+      "spec_channel": "instagram_feed",
+      "version": 1,
+      "items": [
+        {
+          "item_id": "instagram_feed_ratio",
+          "group": "spec",
+          "slot": "ratio",
+          "label": "사진 원본 유지 비율",
+          "required": false,
+          "value": {
+            "min": 0.75,
+            "max": 1.91,
+            "unit": "width/height",
+            "advisory": true
+          },
+          "as_of": "2026-12-30",
+          "verify_state": "needs_check",
+          "source_url": "https://srt.facebook.com/help/instagram/1631821640426723"
+        }
+      ],
+      "as_of": "2026-12-30",
+      "created_by_operator_id": null
+    }
+  ]
+}
