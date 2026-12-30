@@ -2,7 +2,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import timezone
-from uuid import UUID
 
 from sqlalchemy import Table, delete, select
 from sqlalchemy.exc import IntegrityError
@@ -25,11 +24,12 @@ def conflict():
 class BudgetService:
     db: Session
     tables: tuple[Table, Table]
-    tenant: UUID
-    actor: UUID
+    tenant: int
+    actor: int
     can_edit: bool
-    new_id: Callable[[], UUID]
-    audit: Callable[[Session, UUID, Budget, Budget], None]
+    # Shared adapter resolves a tenant-scoped internal ID to its opaque API ID.
+    public_id: Callable[[int, str, int], str]
+    audit: Callable[[Session, int, Budget, Budget], None]
 
     def require_editor(self):
         if not self.can_edit:
@@ -44,7 +44,7 @@ class BudgetService:
                           all_allocated=False)
         rows = self.db.execute(select(r).where(r.c.tenant_id == self.tenant)
                                .order_by(r.c.kind, r.c.position, r.c.key)).mappings().all()
-        allocations = [Allocation(row_id=str(row["id"]), kind=row["kind"], key=row["key"],
+        allocations = [Allocation(row_id=self.public_id(self.tenant, "budget_rows", row["id"]), kind=row["kind"], key=row["key"],
                                   label=row["label"], amount=Money(amount=row["amount_krw"]),
                                   carryover_allowed=row["carryover_allowed"],
                                   transfer_allowed=row["transfer_allowed"], is_reserve=row["is_reserve"])
@@ -58,7 +58,9 @@ class BudgetService:
                       marketing_budget=Money(amount=budget) if budget is not None else None,
                       allocated_total=Money(amount=total),
                       remaining=Money(amount=max(0, budget - total) if budget is not None else 0),
-                      rows=allocations, updated_by=str(head["updated_by"]) if head["updated_by"] else None,
+                      rows=allocations,
+                      updated_by=(self.public_id(self.tenant, "users", head["updated_by"])
+                                  if head["updated_by"] is not None else None),
                       all_allocated=budget is not None and budget == total)
 
     def save(self, version: int, plan: Plan) -> dict:
@@ -76,6 +78,11 @@ class BudgetService:
                               [{"reason": "allocation_exceeds_budget", "over_by": {"amount": over_by, "currency": "KRW"}}])
 
         before_by_key = {(row.kind, row.key): row for row in old.rows}
+        # Match only within this tenant. Never use a client-supplied ID for inserts.
+        for row in requested_rows or []:
+            before = before_by_key.get((row.kind, row.key))
+            if row.row_id is not None and (before is None or before.row_id != row.row_id):
+                raise conflict()
         changed = []
         for row in requested_rows or []:
             before = before_by_key.get((row.kind, row.key))
@@ -89,6 +96,11 @@ class BudgetService:
         if old.marketing_budget != plan.marketing_budget:
             changed.append({"row_id": "marketing_budget", "before": old.marketing_budget,
                             "after": plan.marketing_budget})
+        if requested_rows is not None:
+            requested_keys = {(row.kind, row.key) for row in requested_rows}
+            for key, before in before_by_key.items():
+                if key not in requested_keys:
+                    changed.append({"row_id": before.row_id, "before": before.model_dump(), "after": None})
         if not changed:
             raise BudgetError(422, "validation_failed", "바뀐 금액이 없어요.")
 
@@ -110,21 +122,25 @@ class BudgetService:
         if requested_rows is not None:
             keep = []
             for position, row in enumerate(requested_rows):
-                row_id = UUID(row.row_id) if row.row_id else self.new_id()
-                keep.append(row_id)
                 values = {"kind": row.kind, "key": row.key, "label": row.label,
                           "amount_krw": row.amount.amount, "carryover_allowed": row.carryover_allowed,
                           "transfer_allowed": row.transfer_allowed, "is_reserve": row.is_reserve,
                           "position": position}
                 existing = self.db.execute(select(r.c.id).where(r.c.tenant_id == self.tenant,
                     r.c.kind == row.kind, r.c.key == row.key)).scalar_one_or_none()
-                if existing:
-                    if row.row_id and UUID(row.row_id) != existing:
-                        raise BudgetError(409, "version_conflict", "배분 행이 바뀌었어요. 최신 예산을 다시 불러와 주세요.")
-                    self.db.execute(r.update().where(r.c.tenant_id == self.tenant, r.c.id == existing).values(**values))
+                if existing is not None:
+                    self.db.execute(r.update().where(
+                        r.c.tenant_id == self.tenant, r.c.id == existing).values(**values))
                 else:
-                    self.db.execute(r.insert().values(tenant_id=self.tenant, id=row_id, **values))
+                    existing = self.db.execute(r.insert().values(
+                        tenant_id=self.tenant, **values).returning(r.c.id)).scalar_one()
+                keep.append(existing)
             self.db.execute(delete(r).where(r.c.tenant_id == self.tenant, r.c.id.not_in(keep)))
         updated = self.read(plan.period.year)
+        updated_ids = {(row.kind, row.key): row.row_id for row in updated.rows}
+        for change in changed:
+            if change["row_id"] is None:
+                after = change["after"]
+                change["row_id"] = updated_ids[after["kind"], after["key"]]
         self.audit(self.db, self.actor, old, updated)
         return {**updated.model_dump(), "changed": changed}
